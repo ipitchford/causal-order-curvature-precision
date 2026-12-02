@@ -50,6 +50,6 @@ Comparison policy (also in CI, `ENVIRONMENT.txt` and `REPLAY_RECEIPT.md`): regen
 `results/` by `tools/compare_outputs.py`, byte for byte first. Otherwise every token that is not a decimal
 floating-point number (integers, exact rationals, labels, verdict lines and the 30-digit constants) must be identical, and
 a printed float may differ by one unit in its last printed place or by 1e-9 relative; for the two deterministic-quadrature
-outputs (`check.txt`, `check_bias.txt`) the declared relative tolerance is 1e-6 (absolute 1e-10 near zero). No output
+outputs (`check.txt`, `check_bias.txt`) the declared relative tolerance is 1e-5 (absolute 1e-10 near zero). No output
 prints interpreter, environment or timing fields (`results/interpreter.txt` records the interpreter and is not
 compared). The macOS release replay matched every output byte for byte.

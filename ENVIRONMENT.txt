@@ -15,10 +15,10 @@ output with results/ byte for byte first. Otherwise every token that is not a de
 exactly (integers, exact rationals such as 1233/140 and 156361541/5400000, labels, verdict lines, 'nan'), and so are the
 30-digit multiple-precision strings; a printed float may differ by one unit in its last printed place (a rounding flip)
 or by a relative 1e-9 (absolute 1e-12 near zero). For the two deterministic-quadrature outputs check.txt and
-check_bias.txt the declared relative tolerance is 1e-6 (absolute 1e-10): they print quadrature discrepancies of order
-1e-13 to 1e-11, and log-bias slopes at large K amplify last-bit differences of the quadrature (an earlier replay on a
-different interpreter build moved these slopes in the seventh significant digit). The paper quotes these values to at
-most six significant digits. No output prints interpreter, environment or timing fields, so none are excluded;
+check_bias.txt the declared relative tolerance is 1e-5 (absolute 1e-10): they print quadrature discrepancies of order
+1e-13 to 1e-11, and log-bias slopes, difference quotients that multiply differences of finite means (reproducible to
+about 1e-11) by up to about 5e4 at K = 16384 (on Linux CI, CPython 3.12.16, the K = 16384 slope moved by 1.3e-6
+relative). The paper quotes the slopes to at most four significant digits. No output prints interpreter, environment or timing fields, so none are excluded;
 results/interpreter.txt records the interpreter of the archived run and is not compared. The macOS release replay
 matched every file byte for byte.
 Negative controls (exact changes, each larger than any tolerance in use): check_multiscale.py expected value

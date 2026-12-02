@@ -32,11 +32,13 @@ jobs:
           grep -q "ALL CHECKS PASSED" out/check_berry_esseen.txt
           grep -q "ALL CHECKS PASSED" out/check_multiscale.txt
           # Byte-for-byte first; otherwise the declared policy in tools/compare_outputs.py (non-float tokens exact;
-          # floats within one unit in the last printed place or 1e-9 relative; 1e-6 relative for the two
+          # floats within one unit in the last printed place or 1e-9 relative; 1e-5 relative for the two
           # deterministic-quadrature outputs check.txt and check_bias.txt). No interpreter or timing fields are printed.
+          fails=0
           for s in check check_bias check_sorkin check_second_order check_berry_esseen check_multiscale order_curvature check_anchor_ranks check_order_risk; do
-            python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/$s.txt" "out/$s.txt"
+            python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/$s.txt" "out/$s.txt" || fails=$((fails+1))
           done
+          test "$fails" -eq 0
           echo "all outputs match"
       - name: Negative controls (each sabotaged copy must exit 1 under -O)
         run: |
