@@ -1,0 +1,10 @@
+Fixed n, p = 1: exact law of S_1 by convolution
+    n    mean      Var    6H_n-27/4    d_K     d_K*sd   lattice bound
+   100  0.5000   24.3743    24.3743  0.05268   0.2601   0.01807
+  1000  0.5000   38.1628    38.1628  0.04250   0.2625   0.01459
+  3000  0.5000   44.7525    44.7525  0.03933   0.2631   0.01351
+Poisson N, p = 1 (lambda = rho V = T)
+  lambda     Var      d_K     d_K*sd   lattice bound
+     100   24.3443  0.05272   0.2601   0.01808
+    1000   38.1598  0.04250   0.2625   0.01459
+check_berry_esseen: ALL CHECKS PASSED

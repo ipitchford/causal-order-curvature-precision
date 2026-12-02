@@ -1,0 +1,168 @@
+{
+ "title": "How precisely does causal order determine curvature?",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Exact pointwise fluctuations of the causal-set wave operator, and optimal curvature estimation at a marked event of a two-dimensional causal diamond. Causal-set theory replaces spacetime by a random scatter of events (a Poisson sprinkling of density &rho;) that records only which events can influence which others. The smeared causal-set wave operator of Sorkin and of Benincasa and Dowker counts the events in successive layers below a chosen event and forms a signed sum; on average it reproduces the continuum wave operator, and applied to a constant field it estimates the scalar curvature. On a single causal set its value fluctuates, and Sorkin remarked in 2007 that it should be possible to estimate these fluctuations analytically.</p><p><strong>Results.</strong> At the future tip of a fixed smooth two-dimensional causal diamond, with smearing density K &le; &rho;, p = K/&rho; and T the diamond volume in units of 1/K: (1) the variance of the operator applied to a field with &phi;(x) &ne; 0 is asymptotic to 96(2&minus;p)<sup>&minus;5</sup> &phi;(x)<sup>2</sup> (K<sup>3</sup>/&rho;) log T, uniformly in 0 &lt; p &le; 1, with a Gaussian limit; without smearing the standard deviation grows like &rho;(log &rho;V)<sup>1/2</sup>, and at a fixed smearing scale it decays like &rho;<sup>&minus;1/2</sup>, as Sorkin observed in simulations. (2) The standard curvature estimator is consistent exactly when K<sup>3</sup> log T/&rho; &rarr; 0. (3) Refinements: for the constant field in flat space the Kolmogorov error of the Gaussian approximation is O((log T)<sup>&minus;1/2</sup>), sharp at p = 1; the second-order variance constant is &gamma; + log 2 &minus; 13/12 = 0.18703; laws for fields vanishing at the event (one of them non-Gaussian); the covariant logarithmic bias; correlations between smearing scales, so that the standard three-scale bias correction costs about 9.65 times the variance. (4) Given the whole order of the diamond, the marked tip and the density, the minimax squared error for the scalar curvature at the tip over C<sup>s</sup> volume densities (s &gt; 2) is of order &rho;<sup>&minus;(s&minus;2)/(s+1)</sup>, the same rate as with every point's coordinates observed; an estimator using two auxiliary incomparable events attains it.</p><p><strong>Limits.</strong> Two dimensions; one fixed diamond with a marked tip; sampling noise on a fixed background, not quantum fluctuations of the metric. No claim about the operator summed over an unbounded past (whose pointwise variance is unbounded in two dimensions), higher dimensions or the integrated causal-set action. The rate-optimal order-only estimator is an asymptotic device: at the simulated densities its output is set mainly by its clipping bound. The near-optimality of extrapolated smeared operators (Proposition 13) rests on an expansion whose proof is given as a detailed outline. The exponent is classical (Stone 1980) and matches the paired-rank exponent of Tian (2026); the new point is that the bare order with a marked tip attains it. Credit: Sorkin (operator, benchmark, remark); Benincasa and Dowker, Dowker and Glaser (curvature estimator); Aslanbeigi, Saravani and Sorkin (thinning prescription); Johnston and Belenchia, Benincasa and Liberati (flat logarithmic term); Zwane (boundary term); Gnedin (k-records); Last and Penrose (chaos expansion); Bogu&ntilde;&aacute; and Krioukov (order of limits; a local operator); Stone (classical exponent).</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF, 28 pages) with two figures; nine Python check scripts (exact enumeration and rational arithmetic, 30-digit multiple-precision constants, exact Poisson-mixture variances, the exact lattice law at p = 1, the cost of bias correction, and a reference implementation of the order-only estimator with its finite-density behaviour) and two figure scripts; their archived outputs; the bibliography; a machine-readable index; a prior-art note; a research-gate record; a review summary; a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with exact and numerical checks. Internal AI-assisted review only: a five-role Claude review panel, an AI-assisted adversarial review and a later proof audit by Codex (gpt-6-astra), one revision round with extensions, a re-review and proof audit, and clean replays with negative controls. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-02",
+ "keywords": [
+  "causal sets",
+  "causal-set d'Alembertian",
+  "scalar curvature",
+  "Poisson sprinkling",
+  "fluctuations",
+  "central limit theorem",
+  "minimax estimation",
+  "two-dimensional orders"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, figures, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/causal-order-curvature-precision/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/causal-order-curvature-precision/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://uwspace.uwaterloo.ca/items/fb57adaf-2d43-4f57-822d-5e62380661d7",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1017/cbo9780511575549.004",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/physrevlett.104.181301",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0264-9381/30/19/195016",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/jhep06(2014)024",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0264-9381/32/19/195020",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/jhep03(2015)036",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0264-9381/33/24/245018",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/adacd4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1140/epjp/s13360-023-04202-y",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/np89-qzjp",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/physrevd.87.044046",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/physrevd.88.124026",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.2139/ssrn.7472426",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0264-9381/25/10/105025",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0264-9381/29/13/132001",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/aa9540",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/ecp.v13-1351",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/ejp.v6-76",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00440-010-0288-5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aos/1176345206",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aop/1176990746",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:gr-qc/0703099",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2405.10574",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2610.36695",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2403.16651",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

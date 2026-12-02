@@ -1,0 +1,330 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (November-December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 8 and 10). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Exact finite law of the smeared 2D causal-set wave operator at the tip of a flat diamond, and Var(B phi) ~ 96(2-p)^-5 phi(x)^2 (K^3/rho) log T uniformly in 0 < p <= 1 with a Gaussian limit, flat and curved; regimes (unsmeared growth, rho^-1/2 decay at fixed K, infrared growth)",
+   "unit": "statement",
+   "paperLocation": "Lemma 15, Theorem 1, Corollary 2",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv and web search 2007-2026; Semantic Scholar title searches (partly rate-limited); works citing Sorkin gr-qc/0703099 and Moradi-Yazdi-Zilhao 2025; the Evidence Press corpus",
+     "query": "\"causal set d'Alembertian\" fluctuations; \"causal set\" \"wave operator\" variance; smeared nonlocal d'Alembertian fluctuations analytic; Benincasa-Dowker curvature estimator variance; causal set action fluctuations"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Sorkin gr-qc/0703099, Aslanbeigi-Saravani-Sorkin 1403.1622, Johnston 1411.2614, Belenchia-Benincasa-Liberati 1411.6513, Benincasa-Dowker 1001.2725, Dowker-Glaser 1305.2588, Zwane thesis, Moradi-Yazdi-Zilhao 2407.03395, Boguna-Krioukov 2506.18745, de Brito-Eichhorn-Pfeiffer 2301.13525",
+     "query": "Sorkin Eqs. 7, 7a and pp. 12-13, 19; ASS App. D (Eq. D.3); Johnston Eqs. 108-109 and Sec. 6; BBL Eq. 2.10; Zwane Eq. 3.23; MYZ Eqs. 5.6-5.9"
+    }
+   ],
+   "closestPriorWork": "Sorkin 2007 (simulations, N^-1/2 observation, remark that an analytic estimate should be possible); ASS 2014 App. D and Johnston 2015 Sec. 6 (damping left open); Zwane 2017 (boundary term in the mean, simulated variance); Moradi-Yazdi-Zilhao 2025 (decomposition for the action)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no analytic pointwise variance or limit law found; the operator, benchmark and remark are Sorkin's"
+  },
+  {
+   "claim": "Consistency criterion K^3 log T/rho -> 0 for the standard curvature estimator; Berry-Esseen order (log T)^-1/2 for the constant field, sharp at p = 1; second-order constant gamma + log 2 - 13/12; exceptional-field laws; intrinsic estimator of Box phi",
+   "unit": "statement",
+   "paperLocation": "Corollary 3, Propositions 4, 5, 7, 8, Theorem 6",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv and web search 2007-2026; Semantic Scholar title searches (partly rate-limited); works citing Sorkin gr-qc/0703099 and Moradi-Yazdi-Zilhao 2025; the Evidence Press corpus",
+     "query": "\"causal set d'Alembertian\" fluctuations; \"causal set\" \"wave operator\" variance; smeared nonlocal d'Alembertian fluctuations analytic; Benincasa-Dowker curvature estimator variance; causal set action fluctuations"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Sorkin gr-qc/0703099, Aslanbeigi-Saravani-Sorkin 1403.1622, Johnston 1411.2614, Belenchia-Benincasa-Liberati 1411.6513, Benincasa-Dowker 1001.2725, Dowker-Glaser 1305.2588, Zwane thesis, Moradi-Yazdi-Zilhao 2407.03395, Boguna-Krioukov 2506.18745, de Brito-Eichhorn-Pfeiffer 2301.13525",
+     "query": "Sorkin Eqs. 7, 7a and pp. 12-13, 19; ASS App. D (Eq. D.3); Johnston Eqs. 108-109 and Sec. 6; BBL Eq. 2.10; Zwane Eq. 3.23; MYZ Eqs. 5.6-5.9"
+    }
+   ],
+   "closestPriorWork": "Benincasa-Dowker 2010 and Dowker-Glaser 2013 (estimator, numerics); Bai-Hwang-Liang-Tsai 2001 (maxima of planar samples, the layer-0 case)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "consequences of the exact law; layer 0 recovers the classical maxima count"
+  },
+  {
+   "claim": "Covariant logarithmic bias coefficient C(phi,g) and the cross-scale covariance C_ij = 96(r_i r_j)^4/(r_i+r_j)^5, giving the variance cost 156361541/5400000 (9.65 times) of three-scale bias correction",
+   "unit": "statement",
+   "paperLocation": "Theorems 9, 10, Remark 11",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv and web search 2007-2026; Semantic Scholar title searches (partly rate-limited); works citing Sorkin gr-qc/0703099 and Moradi-Yazdi-Zilhao 2025; the Evidence Press corpus",
+     "query": "\"causal set d'Alembertian\" fluctuations; \"causal set\" \"wave operator\" variance; smeared nonlocal d'Alembertian fluctuations analytic; Benincasa-Dowker curvature estimator variance; causal set action fluctuations"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: Sorkin gr-qc/0703099, Aslanbeigi-Saravani-Sorkin 1403.1622, Johnston 1411.2614, Belenchia-Benincasa-Liberati 1411.6513, Benincasa-Dowker 1001.2725, Dowker-Glaser 1305.2588, Zwane thesis, Moradi-Yazdi-Zilhao 2407.03395, Boguna-Krioukov 2506.18745, de Brito-Eichhorn-Pfeiffer 2301.13525",
+     "query": "Sorkin Eqs. 7, 7a and pp. 12-13, 19; ASS App. D (Eq. D.3); Johnston Eqs. 108-109 and Sec. 6; BBL Eq. 2.10; Zwane Eq. 3.23; MYZ Eqs. 5.6-5.9"
+    }
+   ],
+   "closestPriorWork": "Johnston 2015 Eqs. 108-109 and Belenchia-Benincasa-Liberati 2015 Eq. 2.10 (flat log term); de Brito-Eichhorn-Pfeiffer 2023 (iterated operators)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "flat case known and cited; the curved coefficient and the cross-scale covariance are new within the searches"
+  },
+  {
+   "claim": "Given the whole order, the marked tip and the density, the minimax squared error for R(x) over C^s chart densities is of order rho^-(s-2)/(s+1), as with full coordinates; an unmarked target at labelled quantiles is not identifiable",
+   "unit": "statement",
+   "paperLocation": "Theorem 12, Propositions 13, 14",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv and web search; Semantic Scholar; the cited works Tian (SSRN 7472426, complete preprint supplied by the owner and checked by the coordinator), Madsen 2610.36695, Shuman 2405.10574, Roy-Sinha-Surya, Glaser-Surya; Stone 1980 and Massart 1990 Crossref abstracts; Reeve 2403.16651",
+     "query": "curvature from causal order; minimax curvature causal set; paired ranks curvature; order-based curvature estimator rate"
+    }
+   ],
+   "closestPriorWork": "Stone 1980 (classical exponent, per its Crossref abstract); Tian 2026 (same exponent from paired ranks in two labelled null directions; inference from the partial order alone left open)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the exponent is classical and matches Tian; that the bare order with a marked tip attains it is new within the searches"
+  },
+  {
+   "claim": "Method: sort points by one null coordinate so that layers become independent sequential ranks (exact law); couple curved to flat sprinklings and bound the difference by a thinning inequality for Poisson functionals; recover coordinate ranks near the tip from comparisons with two incomparable anchor events",
+   "unit": "method",
+   "paperLocation": "Lemma 15, Sections 5 and 8 (two anchors and three regions)",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "Gnedin 0709.1285, Bai-Hwang-Liang-Tsai (EJP 2001), Last-Penrose 0909.3205, Brightwell-Henson-Surya 0706.0375, Surya 1110.6244; arXiv and web search",
+     "query": "sequential ranks / inversion table and planar k-records; maxima of planar samples; Poisson chaos expansion and thinning; labelled random 2D orders"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv and web search; Semantic Scholar; the cited works Tian (SSRN 7472426, complete preprint supplied by the owner and checked by the coordinator), Madsen 2610.36695, Shuman 2405.10574, Roy-Sinha-Surya, Glaser-Surya; Stone 1980 and Massart 1990 Crossref abstracts; Reeve 2403.16651",
+     "query": "curvature from causal order; minimax curvature causal set; paired ranks curvature; order-based curvature estimator rate"
+    }
+   ],
+   "closestPriorWork": "classical independence of sequential ranks (inversion tables); Gnedin 2008 (k-records); Last-Penrose 2011 (chaos expansion); Tian 2026 (sample-splitting calibration of estimated coordinates)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "sequential ranks and chaos tools are classical and credited; their use for the causal-set operator and the two-anchor rank extraction are new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Sorkin, R. D., Does locality fail at intermediate length scales? (2009)",
+   "usedFor": "the operator, benchmark, N^-1/2 observation and remark",
+   "readWhat": "arXiv gr-qc/0703099 in full; pp. 12-13, 19, Eqs. 7, 7a",
+   "evidenceLocator": "https://doi.org/10.1017/CBO9780511575549.004",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Aslanbeigi, S., Saravani, M. and Sorkin, R. D., JHEP 2014(6) 24",
+   "usedFor": "thinning average; damping left open",
+   "readWhat": "arXiv:1403.1622, App. D (Eq. D.3)",
+   "evidenceLocator": "https://doi.org/10.1007/JHEP06(2014)024",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Johnston, S., Class. Quantum Grav. 32 (2015) 195020",
+   "usedFor": "flat log term; fluctuations discussion",
+   "readWhat": "arXiv:1411.2614, Eqs. 108-109, Sec. 6",
+   "evidenceLocator": "https://doi.org/10.1088/0264-9381/32/19/195020",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Belenchia, A., Benincasa, D. M. T. and Liberati, S., JHEP 2015(3) 36",
+   "usedFor": "flat log term",
+   "readWhat": "arXiv:1411.6513, Eq. 2.10",
+   "evidenceLocator": "https://doi.org/10.1007/JHEP03(2015)036",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Benincasa, D. M. T. and Dowker, F., Phys. Rev. Lett. 104 (2010) 181301",
+   "usedFor": "curvature estimator",
+   "readWhat": "arXiv:1001.2725",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevLett.104.181301",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Dowker, F. and Glaser, L., Class. Quantum Grav. 30 (2013) 195016",
+   "usedFor": "estimators in other dimensions",
+   "readWhat": "arXiv:1305.2588",
+   "evidenceLocator": "https://doi.org/10.1088/0264-9381/30/19/195016",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Zwane, N., Cosmological tests of causal set phenomenology (PhD thesis, Waterloo, 2017)",
+   "usedFor": "finite-diamond boundary term",
+   "readWhat": "Ch. 3, Eq. 3.23 (p. 38)",
+   "evidenceLocator": "https://uwspace.uwaterloo.ca/items/fb57adaf-2d43-4f57-822d-5e62380661d7",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Moradi, H., Yazdi, Y. K. and Zilhao, M., Class. Quantum Grav. 42 (2025) 045017",
+   "usedFor": "fluctuations of the action",
+   "readWhat": "arXiv:2407.03395 v2, Eqs. 5.6-5.9 and conclusion",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/adacd4",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Boguna, M. and Krioukov, D., Phys. Rev. D 113 (2026) 024046",
+   "usedFor": "infrared order of limits; local operator",
+   "readWhat": "arXiv:2506.18745, Secs. III-IV",
+   "evidenceLocator": "https://doi.org/10.1103/np89-qzjp",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Tian, C., Recovering Lorentzian curvature from finite volumes and paired ranks (SSRN 2026)",
+   "usedFor": "paired-rank exponent; calibration; lower-bound alternatives; open order-only question",
+   "readWhat": "the complete preprint (18 pp.), Theorem 10.1, rank-model section and Section 11; checked against the three manuscript passages",
+   "evidenceLocator": "https://doi.org/10.2139/ssrn.7472426",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Gnedin, A., Electron. Commun. Probab. 13 (2008) 187-193",
+   "usedFor": "k-records = initial ranks",
+   "readWhat": "arXiv:0709.1285, Sec. 2 and Prop. 2",
+   "evidenceLocator": "https://doi.org/10.1214/ECP.v13-1351",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Last, G. and Penrose, M. D., Probab. Theory Relat. Fields 150 (2011) 663-690",
+   "usedFor": "chaos expansion and covariance inequalities",
+   "readWhat": "arXiv:0909.3205",
+   "evidenceLocator": "https://doi.org/10.1007/s00440-010-0288-5",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Brightwell, G., Henson, J. and Surya, S., Class. Quantum Grav. 25 (2008) 105025",
+   "usedFor": "labelled versus unlabelled random 2D orders",
+   "readWhat": "arXiv:0706.0375",
+   "evidenceLocator": "https://doi.org/10.1088/0264-9381/25/10/105025",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Reeve, H. W. J., arXiv:2403.16651",
+   "usedFor": "DKW-Massart inequality, open proof",
+   "readWhat": "Theorem 1",
+   "evidenceLocator": "https://arxiv.org/abs/2403.16651",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Madsen, N., arXiv:2610.36695",
+   "usedFor": "Riemann tensor from order and counts",
+   "readWhat": "abstract and main theorem",
+   "evidenceLocator": "https://arxiv.org/abs/2610.36695",
+   "date": "2026-12-02"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Two dimensions only",
+   "closingQuestion": "What is the leading variance of the smeared four-dimensional operator?",
+   "triedOrSearched": "scoped in the revision round; the exact permutation law and the anchor construction are two-dimensional",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (1) in Section 10",
+   "whyNotClosedNow": "Open problem (1) in Section 10"
+  },
+  {
+   "limitation": "Fixed diamond with a marked tip; the whole-past operator and the integrated action are not covered",
+   "closingQuestion": "What is the variance with an explicit infrared cutoff, and of the integrated action?",
+   "triedOrSearched": "Corollary 2(c) shows the pointwise variance without a cutoff is unbounded in 2D; scope stated in the abstract and Section 10",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (2) in Section 10",
+   "whyNotClosedNow": "Open problem (2) in Section 10"
+  },
+  {
+   "limitation": "Sampling noise on a fixed background, not quantum fluctuations",
+   "closingQuestion": "Do the results describe quantum fluctuations of the metric?",
+   "triedOrSearched": "no; stated in the introduction and Section 10",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Fields vanishing on both null rays at fixed p",
+   "closingQuestion": "What is the law at fixed p?",
+   "triedOrSearched": "higher chaoses contribute; only p -> 0 is proved",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (3) in Section 10",
+   "whyNotClosedNow": "Open problem (3) in Section 10"
+  },
+  {
+   "limitation": "The rate-optimal order-only estimator uses macroscopic anchors and is dominated by its clipping bound at simulated densities",
+   "closingQuestion": "Is there a local, adaptive, practical order-only estimator?",
+   "triedOrSearched": "check_order_risk.py measured the finite-density behaviour (RMSE 254.35 at rho = 800)",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (4) in Section 10",
+   "whyNotClosedNow": "Open problem (4) in Section 10"
+  },
+  {
+   "limitation": "Proposition 13 rests on Theorem 9(b), proved as a detailed outline",
+   "closingQuestion": "Is the uniform bias expansion fully proved?",
+   "triedOrSearched": "stated in the text; Theorem 12 does not depend on it; the Codex audit and re-review found no regularity gap",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "proof written as a detailed outline; the claim is labelled accordingly",
+   "whyNotClosedNow": "proof written as a detailed outline; the claim is labelled accordingly"
+  },
+  {
+   "limitation": "No lower bound for every single-scale smearing",
+   "closingQuestion": "Is the log T noise unavoidable for all single-scale operators?",
+   "triedOrSearched": "not attempted beyond scoping",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (5) in Section 10",
+   "whyNotClosedNow": "Open problem (5) in Section 10"
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit require() raising SystemExit; three sabotaged copies exit 1 under -O (replay and CI)",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Stone 1980 and Massart 1990 cited from Crossref abstracts",
+   "closingQuestion": "Is either load-bearing beyond its abstract?",
+   "triedOrSearched": "no: Stone gives only the classical exponent; the DKW-Massart inequality is also proved in Reeve 2024 (read)",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "arXiv, web, Semantic Scholar (partly rate-limited) and the Evidence Press corpus searched; Zotero offline",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review panel, Codex (gpt-6-astra) and the lead",
+  "date": "2026-12-02",
+  "proposals": [
+   "Berry-Esseen rate uniform in p",
+   "second-order variance term",
+   "regimes corollary",
+   "multiscale design cost",
+   "Richardson near-minimax statement",
+   "4D variance, local anchors, intrinsic lower bound"
+  ],
+  "actions": [
+   "done: Proposition 4",
+   "done: Proposition 5 and check_second_order.py",
+   "done: Corollary 2",
+   "done: Remark 11 and check_multiscale.py",
+   "done: Proposition 13 (rests on Theorem 9(b), outline)",
+   "scoped, not attempted: open problems (1), (4), (5)"
+  ]
+ }
+}

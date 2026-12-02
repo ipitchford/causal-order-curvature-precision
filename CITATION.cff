@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "How precisely does causal order determine curvature?"
+abstract: "Unrefereed research candidate. Exact pointwise fluctuations of the causal-set wave operator, and optimal curvature estimation at a marked event of a two-dimensional causal diamond. At the tip of a fixed smooth two-dimensional causal diamond, with sprinkling density rho, smearing density K, p = K/rho and T the diamond volume in units of 1/K, the variance of the smeared causal-set wave operator applied to a field with nonzero value at the tip is asymptotic to 96(2-p)^-5 phi(x)^2 (K^3/rho) log T, uniformly in 0 < p <= 1, with a Gaussian limit; the standard curvature estimator is consistent exactly when K^3 log T/rho -> 0. Refinements include a sharp Berry-Esseen order, the second-order constant gamma + log 2 - 13/12 = 0.18703, laws for fields vanishing at the tip, the covariant logarithmic bias and the cost of multiscale bias correction. Given the whole order, the marked tip and the density, the minimax squared error for the scalar curvature at the tip over C^s volume densities is of order rho^(-(s-2)/(s+1)), the same as with full coordinates."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24750790"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24750790"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24750789"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/causal-order-curvature-precision"
+url: "https://evidencepress.org/releases/causal-order-curvature-precision/"
+license: CC0-1.0
+keywords:
+  - causal sets
+  - causal-set d'Alembertian
+  - scalar curvature
+  - Poisson sprinkling
+  - minimax estimation
+preferred-citation:
+  type: article
+  title: "How precisely does causal order determine curvature?"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24750790"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

@@ -1,0 +1,40 @@
+Exact enumeration of 2D orders with a fixed tip. All values below refer to S.
+p=1, N=1..7 agree exactly; at N=7: mean 1/2; var 1233/140
+p=1/2, N=1..7 agree exactly; at N=7: mean 67/64; var 321287/143360
+p=1/5, N=1..7 agree exactly; at N=7: mean 90413/31250; var 7209790213/6835937500
+
+Fixed-N variance of B/K. Theoretical coefficient is 96p/(2-p)^5.
+p     Var(B1/K), N=1000    increment in Var(B1/K) / log 2   theory    relative error
+1.00000   610.6052026          95.965383975    96.0000000   -3.61e-04
+0.50000    39.8839653           6.318708410     6.3209877   -3.61e-04
+0.20000     5.6161015           1.015738878     1.0161053   -3.61e-04
+0.03125     0.3695801           0.101393887     0.1014305   -3.61e-04
+
+Poisson mixture E(B/K), evaluated from fixed-N means and independently from 2(T-1)exp(-T)
+lambda=   3, p=1, mixture=0.199148273471, formula=0.199148273471
+lambda=  20, p=0.2, mixture=0.109893833332, formula=0.109893833332
+lambda=  16, p=0.5, mixture=0.00469647679064, formula=0.00469647679064
+
+Quadrature of K∫ m G². It measures the first Poisson chaos only.
+Compare β=0 against β=1, with K from 10² to 10³²; slope units per log K.
+beta=0 log10K=   2  integral=  0.89853744  slope=nan  quadrature difference=-1.21e-13
+beta=0 log10K=   4  integral=  1.76200685  slope=0.187500000  quadrature difference=+6.06e-14
+beta=0 log10K=   8  integral=  3.48894567  slope=0.187500000  quadrature difference=+2.76e-11
+beta=0 log10K=  16  integral=  6.94282331  slope=0.187500000  quadrature difference=-6.17e-13
+beta=0 log10K=  32  integral= 13.85057859  slope=0.187500000  quadrature difference=-7.37e-13
+beta=1 log10K=   2  integral=  0.90208805  slope=nan  quadrature difference=-1.46e-13
+beta=1 log10K=   4  integral=  1.76207847  slope=0.186744547  quadrature difference=+6.91e-14
+beta=1 log10K=   8  integral=  3.48894569  slope=0.187492226  quadrature difference=+2.76e-11
+beta=1 log10K=  16  integral=  6.94282331  slope=0.187499999  quadrature difference=-6.23e-13
+beta=1 log10K=  32  integral= 13.85057859  slope=0.187500000  quadrature difference=-7.37e-13
+
+Flat test-field first-chaos norms; Q_u=K∫G_u², Q_uv=K∫(K G_uv)².
+log10K   Q_u -> 3/32   Q_uv              slope of Q_uv -> 11/32
+    2     0.093742187     1.199401980  nan
+    4     0.093749999     2.782429231  0.343750000
+    8     0.093750000     5.948483734  0.343750000
+   16     0.093750000    12.280592740  0.343750000
+   32     0.093750000    24.944810751  0.343750000
+
+Sorkin historical fixed-N setup (2007, pp. 12–13): N=512, p=1/64, V=2.
+Exact constant-field SD 1.3320701995; Sorkin's Monte Carlo SD 1.32.

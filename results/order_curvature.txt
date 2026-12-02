@@ -1,0 +1,5 @@
+Exact six-point permutation check: 120 rank pairs
+Transpose and ID permutation: identical estimate with transported random marks
+Fixture diagnostics: anchors=(324, 2), calibration=(37, 52), evaluation points=17, numerical estimate=-22.959041
+Fixture settings: bandwidth override 0.9 (theoretical h=(rho/4)^(-1/8)=0.516), validation threshold n*tau with tau=lower/100
+Single fixture tests implementation symmetry; it does not measure curvature accuracy.

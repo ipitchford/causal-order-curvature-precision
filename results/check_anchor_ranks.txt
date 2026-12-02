@@ -1,0 +1,1 @@
+30 seeded nonseparable samples, both anchor orientations: 5328 integer ranks agreed exactly.

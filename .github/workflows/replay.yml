@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  exact:
+    name: Manifest; nine checks under python -O; output comparison; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned packages
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Run in a fresh copy (cwd = package root) and compare with the shipped outputs
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code tools "$D/"; cd "$D"
+          python3 -I -c 'import sys, numpy, scipy, mpmath, matplotlib; print(sys.version); print("numpy", numpy.__version__, "scipy", scipy.__version__, "mpmath", mpmath.__version__, "matplotlib", matplotlib.__version__)'
+          for s in check check_bias check_sorkin check_second_order check_berry_esseen check_multiscale order_curvature check_anchor_ranks check_order_risk; do
+            python3 -I -B -O code/$s.py > out/$s.txt
+          done
+          grep -q "ALL CHECKS PASSED" out/check_second_order.txt
+          grep -q "ALL CHECKS PASSED" out/check_berry_esseen.txt
+          grep -q "ALL CHECKS PASSED" out/check_multiscale.txt
+          # Byte-for-byte first; otherwise the declared policy in tools/compare_outputs.py (non-float tokens exact;
+          # floats within one unit in the last printed place or 1e-9 relative; 1e-6 relative for the two
+          # deterministic-quadrature outputs check.txt and check_bias.txt). No interpreter or timing fields are printed.
+          for s in check check_bias check_sorkin check_second_order check_berry_esseen check_multiscale order_curvature check_anchor_ranks check_order_risk; do
+            python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/$s.txt" "out/$s.txt"
+          done
+          echo "all outputs match"
+      - name: Negative controls (each sabotaged copy must exit 1 under -O)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D"; cp code/check_multiscale.py code/check_second_order.py code/check.py tools/compare_outputs.py results/check.txt results/check_second_order.txt "$D/"; cd "$D"
+          sed -i 's/require(q == Fraction(156361541, 5400000)/require(q == Fraction(156361542, 5400000)/' check_multiscale.py   # exact w^T C w
+          sed -i 's/(mp.euler + mp.log(2) - mp.mpf(13) \/ 12)/(mp.euler + mp.log(2) - mp.mpf(12) \/ 12)/' check_second_order.py # beta closed form
+          sed -i 's/-Fraction(27,4), /-Fraction(26,4), /' check.py                                                                 # W_n = 6H_n - 27/4
+          for f in check_multiscale.py check_second_order.py check.py; do ! cmp -s $f "$GITHUB_WORKSPACE/code/$f"; done
+          for f in check_multiscale.py check_second_order.py check.py; do
+            if python3 -I -B -O $f > $f.out 2>&1; then echo "$f accepted a sabotaged constant"; exit 1; fi
+            grep -q "CHECK FAILED" $f.out; echo "$f: sabotage rejected"
+          done
+          sed 's#var 1233/140#var 1234/140#' check.txt > check_bad.txt
+          if python3 -I -B -O compare_outputs.py check.txt check_bad.txt; then echo "comparator accepted a changed rational"; exit 1; fi
+          sed 's/0.1870295121281448366904109/0.1870295121281448366904119/' check_second_order.txt > second_bad.txt
+          if python3 -I -B -O compare_outputs.py check_second_order.txt second_bad.txt; then echo "comparator accepted a changed 30-digit constant"; exit 1; fi
+          echo "negative controls fired"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

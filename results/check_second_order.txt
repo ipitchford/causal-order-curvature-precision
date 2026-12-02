@@ -1,0 +1,19 @@
+b    = 0.03506803352402715687945204  = -13/64 + (3/16)(gamma + log 2)
+beta = 0.1870295121281448366904109  = gamma + log 2 - 13/12
+
+Exact Poisson-mixture variance of B1 on a flat diamond, K^2 p = K^3/rho units
+   p        T     Var/(3K^2p logT)   Var/(3K^2p(logT+beta))
+ 0.015625       8       1.137283            1.043434
+ 0.010000     100       1.068102            1.026416
+ 0.001000     100       1.043327            1.002608
+ 0.001000    1000       1.029719            1.002574
+ 0.000100    1000       1.027339            1.000257
+max |ratio - 1| with the second-order term, p <= 1e-3: 2.61e-03
+
+Fixed T, p -> 0 (Corollary 2(b)): c(T) = 16[int_0^T (G2/t - G1^2/t^2) dt + G1(T)^2/T]
+    T      c(T)      3(log T + beta)   exact rho Var(B1)/K^3 at p = 1e-4
+    1    1.55364      0.56109        1.55419
+    2    2.69308      2.64053        2.69392
+    8    6.79958      6.79941        6.80143
+   20    9.54829      9.54829        9.55082
+check_second_order: ALL CHECKS PASSED

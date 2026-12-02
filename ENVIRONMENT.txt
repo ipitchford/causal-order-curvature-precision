@@ -1,0 +1,27 @@
+Release replay environment (2 December 2026, macOS arm64 host)
+Interpreter (printed inside the run, not assumed): uv-managed CPython 3.12.11, invoked from the package root as
+  uv run -q --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with mpmath==1.3.0 --with matplotlib==3.10.8 python3 -I -B -O code/<script>.py
+with packages numpy 2.3.5, scipy 1.17.0, mpmath 1.3.0, matplotlib 3.10.8 (also printed inside the run; pins in
+requirements.txt). matplotlib is used only by the figure scripts make_figure.py and make_strips.py, which write
+layers.pdf and anchor-strips.pdf next to the working directory and are not part of the replay comparison.
+Working directory: the package root. Flags: -I -B -O for every script (checks are explicit and raise SystemExit, never
+assert). Random numbers: check_order_risk.py, order_curvature.py and check_anchor_ranks.py use fixed seeds.
+Run times on one CPU: check.py about 7 s, check_order_risk.py about 30 s, check_second_order.py about 4 s, the others
+a few seconds or less.
+GitHub CI: ubuntu-latest, actions/setup-python 3.12, pip install -r requirements.txt. Job "exact" (every push):
+manifest; the nine check scripts under -O in a fresh copy; comparison with results/; negative controls.
+Comparison policy (CI, README, this file and REPLAY_RECEIPT.md): tools/compare_outputs.py compares each regenerated
+output with results/ byte for byte first. Otherwise every token that is not a decimal floating-point number is compared
+exactly (integers, exact rationals such as 1233/140 and 156361541/5400000, labels, verdict lines, 'nan'), and so are the
+30-digit multiple-precision strings; a printed float may differ by one unit in its last printed place (a rounding flip)
+or by a relative 1e-9 (absolute 1e-12 near zero). For the two deterministic-quadrature outputs check.txt and
+check_bias.txt the declared relative tolerance is 1e-6 (absolute 1e-10): they print quadrature discrepancies of order
+1e-13 to 1e-11, and log-bias slopes at large K amplify last-bit differences of the quadrature (an earlier replay on a
+different interpreter build moved these slopes in the seventh significant digit). The paper quotes these values to at
+most six significant digits. No output prints interpreter, environment or timing fields, so none are excluded;
+results/interpreter.txt records the interpreter of the archived run and is not compared. The macOS release replay
+matched every file byte for byte.
+Negative controls (exact changes, each larger than any tolerance in use): check_multiscale.py expected value
+156361541/5400000 -> 156361542/5400000; check_second_order.py closed form of beta with 13/12 -> 12/12; check.py
+W_n = 6H_n - 27/4 -> 6H_n - 26/4; and, in CI, a changed exact rational in check.txt and a changed digit of the 30-digit
+beta, which the comparator must reject.

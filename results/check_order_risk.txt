@@ -1,0 +1,4 @@
+rho    runs  estimated  RMSE      median|R|  fraction at clip  h
+  800    24        24    254.35       7.48              0.33  0.516
+ 3200    12        12    337.72     440.00              0.58  0.434
+check_order_risk: completed (descriptive output; true curvature is 0)

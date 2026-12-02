@@ -1,0 +1,750 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=24mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,mathrsfs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{26374A}
+\definecolor{accent}{HTML}{236B69}
+\definecolor{boxbg}{HTML}{EEF3F2}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{Curvature from a finite causal order}}\fancyhead[R]{\small Research manuscript}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Q}{\mathcal Q}
+\hypersetup{pdftitle={How precisely does causal order determine curvature?},pdfauthor={Anonymous}}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{accent} MATHEMATICAL PHYSICS}\par\vspace{5mm}
+{\LARGE\bfseries How precisely does causal order determine curvature?\par}
+\vspace{3mm}
+{\large Exact pointwise fluctuations of the causal-set wave operator, and optimal curvature estimation at a marked event of a two-dimensional causal diamond}\par\vspace{4mm}
+{\large Anonymous}\par\vspace{2mm}{\small DOI 10.5281/zenodo.24750790}\par\vspace{3mm}
+\noindent\textbf{Abstract.}
+Causal-set theory models spacetime by a random discrete order, and the smeared causal-set wave operator of Sorkin and of Benincasa and Dowker reproduces the continuum wave operator and the scalar curvature on average. On a single sprinkled causal set its value fluctuates, and Sorkin remarked in 2007 that it should be possible to estimate these fluctuations analytically. We do this at a fixed event (the future tip) of a fixed, smooth two-dimensional causal diamond. With sprinkling density $\rho$, smearing density $K\le\rho$, $p=K/\rho$ and $T$ the diamond volume in units of $1/K$, the variance of the operator applied to a field $\phi$ with $\phi(x)\ne0$ is asymptotic to $96(2-p)^{-5}\phi(x)^2(K^3/\rho)\log T$, uniformly in $0<p\le1$, and the centred error is asymptotically Gaussian; for the constant field in flat space the Kolmogorov error is $O((\log T)^{-1/2})$ uniformly in $p$, and this order cannot be improved at $p=1$. Consequences: without smearing the standard deviation grows like $\rho(\log\rho V)^{1/2}$; at a fixed smearing scale it decays like $\rho^{-1/2}$, as Sorkin observed numerically; and the standard curvature estimator is consistent exactly when $K^3\log T/\rho\to0$. As $p\to0$ with $p\log T\to0$ the next term is explicit: for the constant field the variance is $3(K^3/\rho)(\log T+\gamma+\log2-13/12+o(1))$. We also give the laws for fields vanishing at the event or on both of its past null rays (one of them non-Gaussian), the covariant logarithmic bias, and the correlations between smearing scales, which set the cost of bias correction. Finally we ask how much of the noise is intrinsic to the order data. Given the whole order of the diamond, the marked tip and the density, the minimax squared error for the scalar curvature at the tip over positive $C^s$ volume densities, $s>2$, is of order $\rho^{-(s-2)/(s+1)}$: the classical exponent for second derivatives of a planar density, and the same rate as when every point's coordinates are observed. An estimator that uses two auxiliary incomparable events attains it; for even integer $s$, extrapolated smeared operators attain it up to logarithms.
+
+\section{Introduction}
+\label{sec:intro}
+This section explains the problem, why it matters, what was known, what is new, and how the paper is organised.
+
+\paragraph{The problem.}
+In causal-set theory spacetime is replaced by a locally finite partial order: its elements are events, and the order records which events can influence which others \cite{sorkin}. The standard way to connect such an order with a continuum spacetime is Poisson sprinkling. Points are placed at random with density $\rho$, so that the number of points in a region of spacetime volume $v$ has mean and variance $\rho v$ and disjoint regions are independent; the points inherit the causal order of the continuum. A proposed discrete observable is then tested by asking whether it recovers the corresponding continuum quantity as $\rho\to\infty$.
+
+The most studied such observable is the causal-set wave operator (d'Alembertian) $B$. At an event $x$ it counts the points in successive \emph{layers} below $x$, where a point is in layer $r$ if exactly $r$ other points lie causally between it and $x$, and forms a signed, weighted sum of a field over these layers. On average it reproduces the continuum operator $\Box\phi$, and applied to the constant field it estimates the scalar curvature $R$ \cite{sorkin,bd,dg}. The signed sum has the right mean only through cancellations between layers. Points far down the past light cone of $x$ can lie in the first few layers even though they are far from $x$, and on a single sprinkling the cancellations need not occur. The value of $B$ on one causal set therefore fluctuates around its mean, possibly by a large amount.
+
+\paragraph{Why it matters.}
+If the fluctuations of $B$ do not vanish as the density grows, then $B$ is not a usable local observable on a single causal set, however good its mean. This is why Sorkin introduced a smeared, nonlocal version $B_K$ with an intermediate scale $K^{-1/2}$ between the discreteness scale $\rho^{-1/2}$ and macroscopic scales, and why the size of the fluctuations of $B_K$ bears on how large that intermediate scale must be \cite[pp.~12--13, 19]{sorkin}. The same fluctuations limit how well the scalar curvature of a spacetime can be read off one causal set, which is a basic question for any attempt to recover geometry from order.
+
+\paragraph{What was known.}
+Sorkin simulated $B_K$ in a two-dimensional causal diamond, reported standard deviations between $0.53$ and $1.32$ for six simple fields with $512$ points, found that they die out roughly like $N^{-1/2}$ when $K$ is held fixed, and added that it ``should also be possible to estimate the fluctuations analytically'' \cite[arXiv version, pp.~12--13]{sorkin}. Benincasa and Dowker \cite{bd} and Dowker and Glaser \cite{dg} studied the curvature estimator and its generalisations to other dimensions numerically. Aslanbeigi, Saravani and Sorkin \cite[App.~D]{ass} and Johnston \cite[Sec.~6]{johnston} discuss the damping of fluctuations and leave an analytic treatment open. Zwane computed the finite-diamond boundary term in the mean of $B_K$ and simulated its variance \cite[ch.~3]{zwane}. Moradi, Yazdi and Zilh\~ao decomposed the fluctuations of the causal-set action, a sum of $B$ over all events, into correlation integrals \cite{moradi}. The $\log$-of-density correction to the mean in flat space is known from Johnston \cite[Eqs.~(108)--(109)]{johnston} and Belenchia, Benincasa and Liberati \cite[Eq.~(2.10)]{bbl}; Belenchia, Benincasa and Dowker established the continuum limit of the mean in four dimensions \cite{bbd}. Boguñá and Krioukov showed that the mean of the operator can depend on the order in which the large-density and infrared limits are taken, and constructed a different, local order-based operator \cite{bk}. Other routes from order to curvature use chain or interval abundances in small diamonds \cite{rss,gs}, estimated partial derivatives \cite{shuman}, or uniform counting hypotheses yielding full Riemann-tensor estimates in any dimension \cite{madsen}. On the statistical side, the exponent $(s-2)/(2s+2)$ for estimating a second derivative of a $C^s$ function of two variables is classical \cite{stone80}, and Tian states in the abstract of a 2026 preprint that the same exponent is attained from paired ranks in two labelled null directions, explicitly not assuming recovery from the partial order alone \cite{tian}. We found no analytic variance or limit law for the pointwise operator $B_K$ in this literature.
+
+\paragraph{What is new.}
+We work at a fixed event $x$, the future tip of a fixed smooth two-dimensional causal diamond, and let the density grow. The results are:
+\begin{itemize}
+\item \emph{An exact finite law and the leading variance} (Theorem~\ref{thm:main}). In flat space the interval counts are independent once the points are sorted by one null coordinate, which gives the exact law of $B_K$. For a field with $\phi(x)\ne0$ the variance is $96(2-p)^{-5}\phi(x)^2(K^3/\rho)\log T$, with a Gaussian limit, uniformly in the smearing fraction $p=K/\rho\in(0,1]$, and the same holds on curved diamonds.
+\item \emph{Consequences and refinements} (Corollaries~\ref{cor:regimes} and~\ref{cor:consistency}, Propositions~\ref{prop:be} and~\ref{prop:second}). The unsmeared operator's variance grows like $96\rho^2\log(\rho V)$; at fixed $K$ it decays like $K^3/\rho$; the standard curvature estimator $-2B_K1$ is consistent exactly when $K^3\log T/\rho\to0$; for the constant field in flat space the Gaussian approximation has Kolmogorov error $O((p/\log T)^{1/2}+e^{-cT})$, of the sharp order $(\log T)^{-1/2}$ at $p=1$; and for the constant field, as $p\to0$ with $p\log T\to0$, the next variance term is the constant $\gamma+\log2-13/12$.
+\item \emph{Exceptional fields} (Theorem~\ref{thm:exceptional}, Propositions~\ref{prop:intrinsic} and~\ref{prop:tips}). When $\phi(x)=0$ the logarithm disappears and the variance is governed by the squared field along the two past null rays, with a non-Gaussian limit at fixed $p$; fields vanishing on both rays have a third law. Subtracting $\phi(x)$ times the constant-field response on the same causal set gives an estimator of $\Box\phi(x)$ without the logarithmic noise.
+\item \emph{Bias and its correction} (Theorems~\ref{thm:bias} and~\ref{thm:cross}). We give the covariant coefficient of the leading $\log K/K$ bias on a curved background, an expansion to any order, and the exact correlations between the operators at several smearing scales on one sprinkling, which determine how much noise a Richardson-type bias correction costs.
+\item \emph{How much noise is intrinsic to the order} (Theorem~\ref{thm:minimax}, Propositions~\ref{prop:richardson} and~\ref{prop:unmarked}). Given the order of the whole diamond, the marked tip and $\rho$, the minimax squared error for $R(x)$ over a $C^s$ class of volume densities is of order $\rho^{-(s-2)/(s+1)}$, the same as with full coordinates. The step specific to the order is a way to recover the coordinate ranks of points near the tip from comparisons with two auxiliary events, whose comparison regions are macroscopic; the sample splitting and coordinate calibration around it are standard. An unmarked target at labelled quantiles, by contrast, is not identifiable from the order.
+\end{itemize}
+
+\paragraph{What is not claimed.}
+All results concern a fixed causal diamond with a marked tip, in two spacetime dimensions, for a sampling experiment on a fixed continuum background. They say nothing directly about the operator summed over the whole past of an element without an infrared cutoff, about higher dimensions, about the variance of the spacetime-integrated action, or about quantum fluctuations of the metric. Section~\ref{sec:discussion} discusses these limits.
+
+\paragraph{Roadmap.}
+Section~\ref{sec:setting} fixes the model, the operator and the notation. Section~\ref{sec:results} states all results, with a practical summary for simulation work. Section~\ref{sec:flat} proves the exact flat law, the variance, the Berry--Esseen bound and the second-order term. Section~\ref{sec:curved} treats non-constant fields and curved diamonds and completes the proof of Theorem~\ref{thm:main}. Section~\ref{sec:exceptional} treats fields vanishing at the observation event. Section~\ref{sec:bias} derives the bias and the cross-scale covariance. Section~\ref{sec:minimax} proves the minimax theorem. Section~\ref{sec:checks} reports exact and numerical checks, and Section~\ref{sec:discussion} discusses scope and open problems.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.86\linewidth]{layers.pdf}
+\caption{One flat Poisson sprinkling, drawn in null coordinates that increase into the past of the observation event (diamond at the origin). For a point $(u,v)$, the number of points in $(0,u)\times(0,v)$ is its layer $r$. Left: several points far from the origin still belong to the first three layers. Right: the same points carry the smoothed weights $f_p(r)$ of equation~\eqref{eq:op}, shown before the common factor $4Kp$.}
+\label{fig:layers}
+\end{figure}
+
+\section{Setting and notation}
+\label{sec:setting}
+This section defines the sprinkling model, the smeared operator and the conventions used throughout, and relates them to the notation of the causal-set literature.
+
+\paragraph{Diamond, chart and conventions.}
+In one space and one time dimension let the causal diamond $\mathcal D$ admit a single pair of null coordinates $(u,v)\in[0,1]^2$ that increase into the past, with the observation event $x$ at $(0,0)$. The metric is $-2m(u,v)\,du\,dv$ with $m$ strictly positive and smooth on the closed square, so the volume element is $m\,du\,dv$ and the volume is $V=\int m$. The causal order is the coordinatewise order: $y$ lies in the causal past of $z$ exactly when $y_1\ge z_1$ and $y_2\ge z_2$ (this is where two dimensions are used). We assume $\mathcal D$ is causally convex, so every causal interval between $x$ and a point of $\mathcal D$ lies in $\mathcal D$. In these conventions
+\[
+\Box\phi=-\frac{2}{m}\,\partial_u\partial_v\phi,\qquad R=\frac{2}{m}\,\partial_u\partial_v\log m,
+\]
+with the sign for which de Sitter space has $R>0$. We write $\Q\phi=\Box\phi-\tfrac12R\phi$ for the continuum limit of the operator below.
+
+\paragraph{Sprinkling.}
+We sample a Poisson process of intensity $\rho\,m\,du\,dv$ on the square and adjoin the event $x$; equivalently, we work under the Palm law at $x$. For a point $y=(u,v)$ let $P_y=(0,u)\times(0,v)$ be the open causal interval between $x$ and $y$, and let $k_y$ be the number of sprinkled points in $P_y$; this is the layer of $y$. The causal set is the sprinkled points with their order; the coordinates are used only to state and prove results.
+
+\paragraph{The smeared operator.}
+Fix a smearing density $0<K\le\rho$ and set $p=K/\rho$ and $q=1-p$. For $c=(1,-2,1,0,0,\ldots)$ let $f_p(r)=\E[c_J]$ with $J\sim\mathrm{Bin}(r,p)$, that is
+\begin{equation}\label{eq:fp}
+f_p(r)=q^r-2pr\,q^{r-1}+p^2\tbinom r2 q^{r-2},
+\end{equation}
+with terms having an impossible binomial index omitted and $0^0=1$, so $f_1=c$. The operator is
+\begin{equation}\label{eq:op}
+B_{K,\rho}\phi(x)=-2K\phi(x)+4Kp\sum_{y}f_p(k_y)\,\phi(y),
+\end{equation}
+the sum running over the sprinkled points (the tip excluded). We write $B$ when $K$ and $\rho$ are understood. Equivalently, $B_{K,\rho}\phi$ is the conditional expectation, given the sprinkling, of the unsmeared operator at density $K$ applied to an independent $p$-thinning of the sprinkling; this is the averaging prescription of \cite[App.~D]{ass}. Each $|f_p(r)|\le2$.
+
+\paragraph{Dictionary.}
+In Sorkin's notation \cite{sorkin} the retention fraction $p$ is $\varepsilon$, the nonlocality length is $K^{-1/2}$, and $f_p$ is his function in Eq.~(7a); the prefactors in \eqref{eq:op} are those of his Eq.~(7). The curvature estimator of Benincasa and Dowker \cite{bd} in two dimensions is $\widehat R=-2B1$, the operator applied to the constant field $1$.
+
+\paragraph{Scales.}
+Lengths associated with $\rho$ and $K$ scale as $\rho^{-1/2}$ and $K^{-1/2}$. On a flat diamond of volume $V$ we write $\lambda=\rho V$ (the expected number of points) and $T=KV=p\lambda$ (the diamond volume in units of the smearing volume). On curved diamonds we use the comparison volume $V_0$ defined in Section~\ref{sec:curved}, set $T=KV_0$, and note that $\log(KV)-\log(KV_0)$ is a constant of the geometry, so it never affects a leading term. The \emph{mesoscopic regime} means $T\to\infty$ and $p\to0$. Throughout, $C,c$ denote positive constants that may change from line to line.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{.2\linewidth}p{.72\linewidth}@{}}\toprule
+Symbol & Meaning\\\midrule
+$\rho$, $K$, $p$, $q$ & sprinkling density, smearing density, $p=K/\rho\in(0,1]$, $q=1-p$\\
+$V$, $V_0$, $\lambda$, $T$ & diamond volume, comparison volume, $\lambda=\rho V$, $T=KV$ (flat) or $KV_0$ (curved)\\
+$k_y$, $P_y$ & layer of $y$ (points strictly between $y$ and $x$), open interval between $x$ and $y$\\
+$f_p$, $B=B_{K,\rho}$ & smeared layer score \eqref{eq:fp}, smeared operator \eqref{eq:op}\\
+$k(\xi)$ & $e^{-\xi}(1-2\xi+\xi^2/2)$, the Poisson average of the unsmeared score at mean count $\xi$\\
+$A_p$ & $\sum_{r\ge0}f_p(r)^2=6/[p(2-p)^5]$\\
+$\Q$ & $\Box-\tfrac12R$\\
+$\mathcal E_x(\phi)$ & null-trace energy \eqref{eq:energy} of a field vanishing at $x$\\
+$M(y)$ & volume of the interval $P_y$\\
+$\mathcal C(\phi,g)$ & coefficient of the leading $\log K/K$ bias, Theorem~\ref{thm:bias}\\
+$\mathcal M_s$ & smoothness class of volume densities, Theorem~\ref{thm:minimax}\\\bottomrule
+\end{tabular}
+\caption{Principal notation.}\label{tab:notation}
+\end{table}
+
+\paragraph{Null-trace energy and interval volume.}
+Two more quantities appear in the statements. Along the two past null rays of $x$ put $A_1(u)=\int_0^u m(a,0)\,da$ and $A_2(v)=\int_0^v m(0,b)\,db$, the volumes swept along each ray. For a Lipschitz field with $\phi(x)=0$ define the \emph{null-trace energy}
+\begin{equation}\label{eq:energy}
+\mathcal E_x(\phi)=\int_0^1\phi(u,0)^2\,\frac{dA_1(u)}{A_1(u)}+\int_0^1\phi(0,v)^2\,\frac{dA_2(v)}{A_2(v)} .
+\end{equation}
+Both integrals converge because $\phi$ vanishes linearly at $x$, and multiplying $A_1$ or $A_2$ by a constant leaves them unchanged. For $y\in\mathcal D$ let $M(y)=\int_{P_y}m$ be the volume of the interval between $x$ and $y$.
+
+\section{Main results}
+\label{sec:results}
+This section states every result of the paper; the proofs follow in Sections~\ref{sec:flat}--\ref{sec:minimax}. Unless stated otherwise the geometry is either a flat diamond, whose volume $V$ may vary along the sequence, or a fixed curved diamond as in Section~\ref{sec:setting} with $m\in C^4$ on the closed square; fields are Lipschitz in the null chart.
+
+\subsection{The leading fluctuations}
+\begin{theorem}[Variance and Gaussian limit]\label{thm:main}
+Take any sequence of densities with $0<p\le1$ and $T\to\infty$, and a Lipschitz field with $\phi(x)\ne0$. Then
+\[
+\Var(B\phi)=\frac{96}{(2-p)^5}\,\phi(x)^2\,\frac{K^3}{\rho}\,\log T\,\bigl(1+o(1)\bigr),
+\qquad
+\frac{B\phi-\E B\phi}{\sqrt{\Var(B\phi)}}\ \Longrightarrow\ \mathcal N(0,1).
+\]
+\end{theorem}
+\noindent
+The factor $96(2-p)^{-5}$ runs from $3$ as $p\to0$ to $96$ at $p=1$. Since $K^3/\rho=K^2p$, the variance is $K^2p$ times a logarithm: the smearing scale $K$ sets the size of each weight, and the fraction $p$ sets how many of the $\rho$ points carry an independent share of the noise.
+
+\begin{corollary}[Regimes of smearing]\label{cor:regimes}
+\begin{enumerate}
+\item[(a)] Without smearing ($K=\rho$, $p=1$), $\Var(B1)\sim96\,\rho^2\log(\rho V)$: the standard deviation of the unsmeared operator grows like $\rho(\log\rho V)^{1/2}$.
+\item[(b)] At a fixed smearing density $K$ on a fixed diamond, as $\rho\to\infty$, $\Var(B\phi)=O(K^3/\rho)$ for every Lipschitz field, so the standard deviation is $O(\rho^{-1/2})$. For the constant field on a flat diamond the decay is exactly of this order:
+\[
+\frac{\rho}{K^3}\,\Var(B1)\to c(KV),\qquad c(T)=16\Bigl[\int_0^T\Bigl(\frac{G_2(t)}t-\frac{G_1(t)^2}{t^2}\Bigr)dt+\frac{G_1(T)^2}T\Bigr]>0,
+\]
+where $G_1(t)=\int_0^tk$ and $G_2(t)=\int_0^tk^2$; moreover $c(T)=3(\log T+\beta)+o(1)$ as $T\to\infty$, with $\beta$ as in Proposition~\ref{prop:second}.
+\item[(c)] On flat diamonds at fixed $K$ and $\rho$, $\Var(B1)\sim96(2-p)^{-5}(K^3/\rho)\log(KV)\to\infty$ as $V\to\infty$: without an infrared cutoff the pointwise variance is unbounded, growing logarithmically.
+\item[(d)] With $n=\rho V$ and $V$ fixed, if $T=n^a$ with $0<a\le1$ the variance tends to zero exactly when $a<1/3$; on a flat diamond, at $T=c\,(n/\log n)^{1/3}$ it tends to $c^3\phi(x)^2/V^2$.
+\end{enumerate}
+\end{corollary}
+\noindent Part (b) is the analytic counterpart of Sorkin's observation that the fluctuations ``die out roughly like $N^{-1/2}$'' at fixed $K$ \cite[p.~12]{sorkin}.
+
+\begin{corollary}[Consistency criterion for the standard estimators]\label{cor:consistency}
+Fix the geometry, let $m$ and $\phi$ be of class $C^4$ on the closed square with $\phi(x)\ne0$, and let $T\to\infty$ with $0<p\le1$. Then $B\phi\to\Q\phi(x)$ in probability if and only if $K^3\log T/\rho\to0$, and then also in mean square. In particular the curvature estimator $\widehat R=-2B1$ converges to $R(x)$ exactly when $K^3\log T/\rho\to0$; its variance is four times that of $B1$.
+\end{corollary}
+\noindent This is a criterion for these particular estimators. It is not a limit on what the order can reveal: Theorem~\ref{thm:minimax} below shows that $R(x)$ can be estimated consistently from the order at every density.
+
+\begin{proposition}[Rate of the Gaussian approximation]\label{prop:be}
+There are absolute constants $C,c,T_0>0$ such that on a flat diamond, for all $0<p\le1$ and $T\ge T_0$,
+\[
+d_K:=\sup_{t\in\R}\Bigl|\mathbb P\Bigl(\frac{B1-\E B1}{\sqrt{\Var B1}}\le t\Bigr)-\Phi(t)\Bigr|
+\le C\Bigl(\sqrt{\frac{p}{\log T}}+e^{-cT}\Bigr).
+\]
+At $p=1$, $B1$ is a multiple of an integer-valued variable and $d_K\ge c\,(\log T)^{-1/2}$, so the order $(\log T)^{-1/2}$ cannot be improved uniformly in $p$. On a fixed curved diamond the same upper bound holds with $e^{-cT}$ replaced by $C(\log T/T)^{1/3}$, where $C$ depends on the geometry.
+\end{proposition}
+
+\begin{proposition}[Second-order variance term]\label{prop:second}
+Let $p\to0$ and $T\to\infty$ with $p\log T\to0$. Then
+\[
+\Var(B1)=3\,\frac{K^3}{\rho}\,\bigl(\log T+\beta+o(1)\bigr),\qquad
+\beta=\gamma+\log2-\tfrac{13}{12}=0.18702951\ldots,
+\]
+where $\gamma$ is Euler's constant, $T=KV$ on a flat diamond and $T=KV_0$ on a curved one.
+\end{proposition}
+
+\subsection{Fields that vanish at the observation event}
+\begin{theorem}[Exceptional fields]\label{thm:exceptional}
+Fix the geometry and let $\phi$ be Lipschitz with $\phi(x)=0$; let $T\to\infty$ and $0<p\le1$.
+\begin{enumerate}
+\item[(a)] If $p\to0$, then $\Var(B\phi)/(K^2p)\to3\,\mathcal E_x(\phi)$ and $(B\phi-\E B\phi)/(K\sqrt p)\Rightarrow\mathcal N(0,3\mathcal E_x(\phi))$.
+\item[(b)] For every sequence of retention fractions, $\Var(B\phi)/(K^2p)-96(2-p)^{-5}\mathcal E_x(\phi)\to0$. If $p\to p_0\in(0,1]$, then
+\[
+\frac{B\phi-\E B\phi}{K\sqrt p}\ \Longrightarrow\ 4\sqrt{p_0}\sum_{i=1}^2\sum_{r\ge0}f_{p_0}(r)\int_0^1 a_i(t)\,\widehat\Pi_{i,r}(dt),
+\]
+where $a_1(t)=\phi(A_1^{-1}(tA_1(1)),0)$ and $a_2(t)=\phi(0,A_2^{-1}(tA_2(1)))$ are the traces of $\phi$ on the two null rays in volume-proportional parameters, the $\Pi_{i,r}$ are independent Poisson random measures on $(0,1]$ with intensity $dt/t$, and $\widehat\Pi_{i,r}=\Pi_{i,r}-dt/t$. If $\mathcal E_x(\phi)>0$ this limit is not Gaussian: its fourth cumulant is $(4\sqrt{p_0})^4\sum_rf_{p_0}(r)^4\sum_i\int_0^1a_i^4\,dt/t>0$.
+\item[(c)] If $\mathcal E_x(\phi)>0$, the centred error $B\phi-\E B\phi$ tends to zero in probability exactly when $K^3/\rho\to0$, along any sequence of retention fractions.
+\item[(d)] Let $\phi=M\psi$ with $\psi$ bounded, continuous at $x$ and $\psi(x)\ne0$ (smooth fields vanishing on both past null rays of $x$ have this form). If $p\to0$, then $\Var(B\phi)\sim\tfrac{11}{2}\psi(x)^2\,p\log T$ and the standardised error is asymptotically $\mathcal N(0,1)$; the centred error tends to zero exactly when $p\log T\to0$.
+\end{enumerate}
+If in addition $m,\phi\in C^4$, then $\E B\phi\to\Q\phi(x)$, so in (a)--(c), when $\mathcal E_x(\phi)>0$, $B\phi\to\Q\phi(x)$ in probability exactly when $K^3/\rho\to0$, and in (d) exactly when $p\log T\to0$.
+\end{theorem}
+\noindent Theorem~\ref{thm:exceptional}(d) includes targets with $\Box\phi(x)=-2\psi(x)\ne0$. The $C^4$ hypothesis in the last sentence matters: for a Lipschitz field the variance can vanish while the mean diverges.
+
+\begin{proposition}[Intrinsic estimator of the wave operator]\label{prop:intrinsic}
+Let $m,\phi\in C^4$. On one sprinkling form $B\phi-\phi(x)B1=B[\phi-\phi(x)]$. Then $\E B[\phi-\phi(x)]\to\Box\phi(x)$ and, for every sequence $0<p\le1$, $\Var(B[\phi-\phi(x)])/(K^2p)-96(2-p)^{-5}\mathcal E_x(\phi-\phi(x))\to0$.
+\end{proposition}
+\noindent The two evaluations share their interval counts, so the subtraction removes the common logarithmic fluctuation proportional to $\phi(x)$; the remaining variance is of order $K^3/\rho$ without the factor $\log T$.
+
+\begin{proposition}[Distinct events are asymptotically independent]\label{prop:tips}
+Take finitely many distinct events in a common smooth two-dimensional spacetime, each evaluated on the same Poisson process with only its own tip adjoined, and fields with nonzero value at their tips. Under the hypotheses of Theorem~\ref{thm:main} at each tip, the jointly standardised estimators converge in law to independent standard normal variables.
+\end{proposition}
+
+\subsection{Bias and its correction}
+\begin{theorem}[Bias]\label{thm:bias}
+\begin{enumerate}
+\item[(a)] If $m,\phi\in C^6$ on the closed square, then with $T=KV_0$,
+\begin{align*}
+\E B\phi&=\Q\phi(x)+\frac{\log T}{K}\,\mathcal C(\phi,g)(x)+O(K^{-1}),\\
+\mathcal C(\phi,g)&=\tfrac12\Box^2\phi-\nabla_a(R\nabla^a\phi)+\bigl(\tfrac14R^2-\tfrac13\Box R\bigr)\phi .
+\end{align*}
+\item[(b)] For an integer $j\ge1$ suppose $m,\phi$ have $C^{2j+2}$ norms at most $\Gamma$ on the closed square and $m\ge c_->0$. Then, uniformly over all such $m,\phi$,
+\[
+\E B\phi=\Q\phi(x)+\sum_{l=1}^{j-1}\frac{c_l\log K+d_l}{K^l}+O(K^{-j}\log K),
+\]
+with coefficients $c_l,d_l$ depending on $m$ and $\phi$, and $K\ge2$ measured in the fixed coordinate volume unit.
+\item[(c)] In particular the combination $\widehat{\Q}_K=B_{K/4,\rho}-4B_{K/2,\rho}+4B_{K,\rho}$ on the same sprinkling has bias $O(K^{-2}\log K)$ under the hypotheses of (b) with $j=2$.
+\end{enumerate}
+\end{theorem}
+\noindent In flat space $\mathcal C$ reduces to $\tfrac12\Box^2\phi$, which agrees with the flat expansions of Johnston and of Belenchia, Benincasa and Liberati once their sign conventions are converted \cite[Eqs.~(108)--(109)]{johnston}, \cite[Eq.~(2.10)]{bbl}. The curvature terms here arise in the bias of one operator; iterating the operator produces other curvature combinations \cite{debrito}.
+
+\begin{theorem}[Correlations across smearing scales]\label{thm:cross}
+Fix ratios $r_1,\ldots,r_d>0$ and let $B_i$ be the operator at $K_i=r_iK$ (so $p_i=r_ip$) on one sprinkling. Let $p\to0$, $T\to\infty$, and let $\phi$ be Lipschitz with $\phi(x)\ne0$. With $a_T^2=K^3\log T/\rho$,
+\[
+a_T^{-2}\Cov(B_i\phi,B_j\phi)\to\phi(x)^2C_{ij},\qquad C_{ij}=\frac{96\,(r_ir_j)^4}{(r_i+r_j)^5},
+\]
+and $(B_i\phi-\E B_i\phi)_{i\le d}/a_T$ converges in law to the centred Gaussian vector with covariance $\phi(x)^2C$. For distinct ratios $C$ is positive definite.
+\end{theorem}
+
+\begin{remark}[The cost of bias correction]\label{rem:design}
+For the weights $(1,-4,4)$ at ratios $(1/4,1/2,1)$ of Theorem~\ref{thm:bias}(c), $w^{\mathsf T}Cw=156361541/5400000\approx28.96$, about $9.65$ times the single-scale value $3$. For geometric ratios $(c^2,c,1)$ with the weights that cancel the $K^{-1}$ and $K^{-1}\log K$ terms, the multiplier is about $7.21$ at $c=1/5$, $11.57$ at $c=3/10$ and $44.21$ at $c=3/5$; the coefficients of the surviving $K^{-2}$ bias are $\sum w_i/r_i^2=c^{-2}$ and $\sum w_i\log r_i/r_i^2=2\log c/[c^2(1-c)]$, which grow as $c$ decreases. Wider spacing therefore trades variance for bias.
+\end{remark}
+
+\subsection{How much of the noise is intrinsic to the order}
+For $s>2$ and constants $0<c_-\le c_+$ and $\Gamma$, let $\mathcal M_s=\mathcal M_s(c_-,c_+,\Gamma)$ be the set of volume densities $m$ on the fixed null square with $c_-\le m\le c_+$ and $C^s$ norm at most $\Gamma$ (the H\"older norm when $s$ is not an integer). We assume the constants are such that $\mathcal M_s$ contains a $C^s$-neighbourhood of $m\equiv1$. The class is defined in a fixed null chart, so it is a class of chart densities, not a diffeomorphism-invariant class of metrics.
+
+\begin{theorem}[Curvature from the order alone]\label{thm:minimax}
+Suppose the observer receives the sprinkled order on the whole diamond, with the tip $x$ marked, and knows $\rho$ and the class constants. Then for $\rho\ge\rho_0$
+\[
+c\,\rho^{-(s-2)/(s+1)}\ \le\ \inf_{\widehat R}\ \sup_{m\in\mathcal M_s}\ \E_m|\widehat R-R_m(x)|^2\ \le\ C\,\rho^{-(s-2)/(s+1)},
+\]
+where the infimum is over all estimators that are functions of the observed order. The lower bound holds even if the observer receives the coordinates of every sprinkled point. Under absolute loss the minimax rate is $\rho^{-(s-2)/(2s+2)}$.
+\end{theorem}
+\noindent The exponent is the classical one for a second derivative of a function of two variables \cite{stone80}, and for $s=2+\alpha$ it coincides with the paired-rank exponent stated by Tian \cite{tian}. What Theorem~\ref{thm:minimax} adds is that the bare order with a marked tip already attains it. The upper bound uses an estimator built from two auxiliary incomparable events, whose comparison regions are macroscopic (Section~\ref{sec:minimax}); the estimator is therefore not local at the scale of the bandwidth.
+
+\begin{proposition}[Extrapolated smeared operators are nearly minimax]\label{prop:richardson}
+Let $s=2j+2$ with an integer $j\ge1$, and let $(SQ)_K=Q_{K/2}$ act on $Q_K=-2B_K1$ evaluated on one sprinkling. With $P(z)=\prod_{l=1}^{j-1}\bigl(\tfrac{z-2^l}{1-2^l}\bigr)^2$ and $K$ proportional to $(\rho\log\rho)^{1/(2j+3)}$, the estimator $P(S)Q_K$ has worst-case squared error at most $C\rho^{-2j/(2j+3)}(\log\rho)^{(2j+6)/(2j+3)}$ over $\mathcal M_s$, which is the minimax rate of Theorem~\ref{thm:minimax} up to the logarithmic factor.
+\end{proposition}
+\noindent Proposition~\ref{prop:richardson} rests on the uniform expansion of Theorem~\ref{thm:bias}(b), whose proof is given as a detailed outline; Theorem~\ref{thm:minimax} does not depend on it.
+
+\begin{proposition}[An unmarked target is not identifiable]\label{prop:unmarked}
+Fix $0<r,t<1$ with $r\ne t$ and consider the scalar curvature at the point with marginal volume quantiles $(r,t)$, labelled by axis but not marked in the data. Then no estimator based on the unlabelled order is consistent over $\mathcal M_s$, at any density.
+\end{proposition}
+
+\begin{center}
+\colorbox{boxbg}{\begin{minipage}{.94\linewidth}\small
+\textbf{Practical summary (two-dimensional diamond, fixed tip, $p=K/\rho$, $T=KV$ in flat space and $KV_0$ on curved diamonds).}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{Noise.} For $\phi(x)\ne0$, $\mathrm{SD}(B\phi)\approx|\phi(x)|\,[96(2-p)^{-5}K^3\log T/\rho]^{1/2}$; for the constant field with $p\ll1$ and $p\log T\ll1$ use $[3K^3(\log T+0.187)/\rho]^{1/2}$ (Proposition~\ref{prop:second}); for non-constant fields the second-order term depends on the field. For the constant field in flat space the exact variance is $(4Kp)^2(\E W_N+\Var\mu_N)$ (Section~\ref{sec:flat}); at Sorkin's $p=1/64$, $T=8$ the leading formula gives about $88\%$ of the exact variance and the corrected formula about $96\%$.
+\item \emph{Curvature.} $\widehat R=-2B1$ has twice the standard deviation of $B1$. As $T\to\infty$ it is consistent exactly when $K^3\log T/\rho\to0$; at fixed $K$ its bias does not vanish.
+\item \emph{Wave operator.} Use $B[\phi-\phi(x)]$: its variance is about $96(2-p)^{-5}\mathcal E_x(\phi-\phi(x))K^3/\rho$ (about $3\mathcal E_xK^3/\rho$ for $p\ll1$), with no $\log T$.
+\item \emph{Bias.} Leading bias $(\log T/K)\,\mathcal C(\phi,g)$, with $\mathcal C(1,g)=\tfrac14R^2-\tfrac13\Box R$; the $O(1/K)$ term depends on the domain.
+\item \emph{Bias correction.} $B_{K/4}-4B_{K/2}+4B_K$ on the same sprinkling has bias $O(\log K/K^2)$ and about $9.65$ times the variance of $B_K$ (Remark~\ref{rem:design}).
+\item \emph{Gaussian error bars} are accurate only to $O((\log T)^{-1/2})$ in Kolmogorov distance for the constant field (proved bound $O((\log T)^{-1/3})$ for other fields); at $p=1$ the statistic is lattice-valued. For fields with $\phi(x)=0$ and $\mathcal E_x(\phi)>0$ at fixed $p$ the limit is not Gaussian.
+\item \emph{The rate-optimal order-only estimator} of Theorem~\ref{thm:minimax} is an asymptotic device: at the densities checked in Section~\ref{sec:checks} its output is mostly set by its clipping bound.
+\end{enumerate}
+\end{minipage}}
+\end{center}
+
+\section{The flat diamond: an exact law}
+\label{sec:flat}
+This section derives the exact finite-sample law of the operator on a flat diamond, proves Theorem~\ref{thm:main} for flat diamonds, and proves Propositions~\ref{prop:be} and~\ref{prop:second}.
+
+Let $\mathcal D$ be a Minkowski diamond of volume $V$, with null coordinates scaled so that $d\mathrm{vol}=V\,du\,dv$ on $[0,1]^2$. The sprinkled points form a Poisson process of intensity $\lambda=\rho V$ on the unit square, and $T=p\lambda$. Write $S_\phi=\sum_y f_p(k_y)\phi(y)$, so that $B\phi=-2K\phi(x)+4Kp\,S_\phi$.
+
+\subsection{Sequential ranks}
+\begin{lemma}[Exact finite law]\label{lem:ranks}
+Conditional on $N=n$ points, sort them by increasing $u$ and let $I_j$ be the layer of the $j$th point. Then $I_1,\ldots,I_n$ are independent and $I_j$ is uniform on $\{0,\ldots,j-1\}$. Consequently, for every real $t$,
+\[
+\E\bigl(e^{itS_1}\mid N=n\bigr)=\prod_{j=1}^n\Bigl(\frac1j\sum_{r=0}^{j-1}e^{itf_p(r)}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Conditional on $N=n$ the points are independent and uniform, so almost surely all coordinates are distinct and the $v$-ranks of the points, listed in $u$-order, form a uniformly random permutation. The layer of the $j$th point is the number of earlier points (smaller $u$) with smaller $v$, that is, its rank among the first $j$ values of $v$, minus one. The vector $(I_1,\ldots,I_n)$ determines the permutation (insert item $j$ at position $1+I_j$ among its predecessors), and the map is a bijection onto $\prod_j\{0,\ldots,j-1\}$, so the $I_j$ are independent uniforms. The characteristic function follows.
+\end{proof}
+This is the classical independence of sequential (relative) ranks, equivalently the inversion table of a permutation. The individual layers are the planar $k$-records studied by Gnedin \cite{gnedin}, and layer $0$ is the set of maximal points of the sample, whose number has logarithmic variance and a Gaussian limit \cite{bhlt}. The same factorisation holds for the whole vector of layer counts, by replacing $tf_p(r)$ with an arbitrary bounded vector of phases indexed by $r$.
+
+\paragraph{Means and variances.}
+Let $\bar f_j=j^{-1}\sum_{r<j}f_p(r)$ and $\sigma_j^2=j^{-1}\sum_{r<j}f_p(r)^2-\bar f_j^{\,2}$ be the mean and variance of the $j$th summand, and let $\mu_n=\E(S_1\mid N=n)=\sum_{j\le n}\bar f_j$ and $W_n=\Var(S_1\mid N=n)=\sum_{j\le n}\sigma_j^2$. The generating function $\sum_rf_p(r)z^r=(1-z)^2/(1-qz)^3$ gives
+\[
+\bar f_j=q^{j-1}-\tfrac p2(j-1)q^{j-2},\qquad
+\mu_n=\frac{1-q^n}{2p}+\frac n2q^{n-1},
+\]
+with $0^0=1$ and endpoint values at $p=1$ defined by continuity. Averaging over $N\sim\mathrm{Pois}(\lambda)$, using $\E q^N=e^{-T}$ and $\E[Nq^{N-1}]=\lambda e^{-T}$, gives the exact mean
+\[
+\E B1=-2K+4Kp\,\E\mu_N=2K(T-1)e^{-T}.
+\]
+This is the finite-diamond boundary term found by Zwane \cite[Eq.~(3.23)]{zwane}: there the constant $A$ is the value of the constant field and the displayed error is $A(T-1)e^{-T}$, which equals $\E B1/(2K)$ for $A=1$. The exact unconditional variance is
+\begin{equation}\label{eq:exactvar}
+\Var(B1)=(4Kp)^2\bigl\{\E W_N+\Var\mu_N\bigr\}.
+\end{equation}
+At $p=1$ and $n\ge2$ one has $W_n=6H_n-\tfrac{27}{4}$ with $H_n=\sum_{j\le n}1/j$, since $\sigma_1^2=0$, $\sigma_2^2=9/4$ and $\sigma_j^2=6/j$ for $j\ge3$.
+
+\subsection{Uniform estimates}
+\begin{lemma}[Score bounds]\label{lem:scores}
+\[
+A_p:=\sum_{r\ge0}f_p(r)^2=\frac{6}{p(2-p)^5}.
+\]
+There are absolute constants $c,C>0$ such that, for all $0<p\le1$ and $r,j\ge0$,
+\[
+|f_p(r)|+p^{-1}|f_p(r+1)-f_p(r)|\le Ce^{-cpr},\qquad|\bar f_j|\le Ce^{-cpj}.
+\]
+\end{lemma}
+\begin{proof}
+For $0<q<1$ expand the square of $1-2pr/q+p^2r(r-1)/(2q^2)$ in powers of $r$ and replace $r^k$ by $(z\partial_z)^k(1-z)^{-1}$ at $z=q^2$; the resulting rational function equals $6/[p(2-p)^5]$ and extends continuously to $q=0$, where $A_1=1+4+1=6$. For $p\le1/2$, $f_p(r)$ is a quadratic polynomial in $pr$ with bounded coefficients times $q^r\le e^{-pr}$, and its finite differences carry an extra factor $p$; the bounds follow from $(1+x)^2e^{-x}\le Ce^{-x/2}$. For $p>1/2$ each binomial term and its differences are at most a constant times $(1+r)^2(1/2)^{(r-2)_+}$. The bound for $\bar f_j$ follows from the closed form.
+\end{proof}
+
+\begin{lemma}[Conditional variance]\label{lem:Wn}
+Uniformly in $0<p\le1$ and $n\ge0$, $W_n=A_p\log(1+np)+O(1/p)$. Moreover $\sigma_j^2\le\min(4,A_p/j)$.
+\end{lemma}
+\begin{proof}
+The second statement holds because $\sigma_j^2\le j^{-1}\sum_{r<j}f_p(r)^2$ and $|f_p|\le2$. Let $J=\lceil1/p\rceil$. The terms $j<J$ contribute at most $4J=O(1/p)$. For $j\ge J$, replacing $\sum_{r<j}f_p(r)^2$ by $A_p$ costs $j^{-1}\sum_{r\ge j}f_p(r)^2\le Cj^{-1}p^{-1}e^{-cpj}$, whose sum over $j\ge J$ is $O(1/p)$; the squared means $\bar f_j^{\,2}$ sum to $O(1/p)$ by Lemma~\ref{lem:scores}. Finally $\sum_{J\le j\le n}A_p/j=A_p\log(1+np)+O(A_p)$ and $A_p=O(1/p)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main} for the constant field on a flat diamond}
+For $T\ge2$, Jensen's inequality and the bound $\mathbb P(N<\lambda/2)\le e^{-c\lambda}$ give $\E\log(1+pN)=\log T+O(1)$, so $\E W_N=A_p\log T+O(1/p)$ by Lemma~\ref{lem:Wn}. The Poisson Poincar\'e inequality in one dimension, $\Var g(N)\le\lambda\E[(g(N+1)-g(N))^2]$, applied to $g=\mu$ gives
+\[
+\Var\mu_N\le\lambda\,\E[\bar f_{N+1}^{\,2}]\le C\lambda\,\E e^{-2cpN}\le C\lambda e^{-c'T}=O(1/p).
+\]
+By \eqref{eq:exactvar}, $\Var(B1)=16K^2p^2A_p\log T+O(K^2p)=96(2-p)^{-5}(K^3/\rho)\log T+O(K^3/\rho)$.
+
+For the Gaussian limit, condition on $N=n$ with $\lambda/2\le n\le2\lambda$. The centred summands $f_p(I_j)-\bar f_j$ are independent and bounded by $4$, and their total variance $W_n$ is at least $cp^{-1}\log T$ for large $T$, uniformly in $p$ (Lemma~\ref{lem:Wn}, since $A_p\ge6/(32p)$). The Lindeberg condition therefore holds uniformly on this range, and $W_n/(A_p\log T)\to1$ uniformly there. The Poisson tails outside the range have vanishing probability and $\Var\mu_N=o(A_p\log T)$, which proves the theorem for $\phi\equiv1$. Section~\ref{sec:curved} extends it to Lipschitz fields and curved diamonds.
+
+\subsection{Proof of Proposition~\ref{prop:be}}
+\emph{Upper bound.} Let $X_j=f_p(I_j)-\bar f_j$. By $(a+b)^3\le4(a^3+b^3)$ for $a,b\ge0$,
+\[
+\sum_{j\le n}\E|X_j|^3\le4\sum_{j\le n}\Bigl(\frac1j\sum_{r<j}|f_p(r)|^3+|\bar f_j|^3\Bigr)
+\le4\sum_{j\le n}\min\Bigl(8,\frac{C}{pj}\Bigr)+\frac Cp\le\frac Cp\bigl(1+\log(1+np)\bigr),
+\]
+using $\sum_r|f_p(r)|^3\le C/p$ and $\sum_j|\bar f_j|^3\le C/p$ from Lemma~\ref{lem:scores}. For $\lambda/2\le n\le2\lambda$ and $T\ge T_0$, $W_n\ge cp^{-1}\log T$ and $\log(1+np)\le C\log T$, so the Berry--Esseen theorem for independent non-identically distributed summands gives
+\begin{equation}\label{eq:condbe}
+\sup_t\bigl|\mathbb P(S_1-\mu_n\le t\sqrt{W_n}\mid N=n)-\Phi(t)\bigr|\le C_0\frac{\sum_j\E|X_j|^3}{W_n^{3/2}}\le C\sqrt{\frac p{\log T}} .
+\end{equation}
+Let $\mu=\E\mu_N$ and $\sigma^2=\Var S_1=\E W_N+\Var\mu_N$. The Kolmogorov distance between $\mathcal N(a,s_1^2)$ and $\mathcal N(b,s_2^2)$ is at most $C(|a-b|/s_2+|s_1^2/s_2^2-1|)$. Averaging \eqref{eq:condbe} over $N$ and adding the distance from $\mathcal N(\mu_N,W_N)$ to $\mathcal N(\mu,\sigma^2)$, we get
+\[
+d_K\le C\sqrt{\frac p{\log T}}+C\,\frac{\E|\mu_N-\mu|}{\sigma}+C\,\frac{\E|W_N-\sigma^2|}{\sigma^2}+\mathbb P\bigl(|N-\lambda|>\lambda/2\bigr).
+\]
+The last term is at most $2e^{-\lambda/10}\le2e^{-T/10}$. By the Poincar\'e bound above, $\E|\mu_N-\mu|\le(C\lambda e^{-c'T})^{1/2}$, and $\sigma\ge c(\log T/p)^{1/2}$, so the second term is at most $C(Te^{-c'T}/\log T)^{1/2}\le Ce^{-cT}$. For the third, $|W_n-W_m|\le A_p\sum_{m<j\le n}1/j\le 2A_p|n-m|/\lambda$ for $n,m\ge\lambda/2$ by Lemma~\ref{lem:Wn}, so $\E|W_N-\E W_N|\le CA_p\lambda^{-1/2}$ plus an exponentially small term, while $\Var\mu_N\le C\lambda e^{-c'T}$. Dividing by $\sigma^2\ge cA_p\log T$ gives at most $C(p/T)^{1/2}/\log T+Ce^{-cT}$, and $(p/T)^{1/2}\le(p/\log T)^{1/2}$. Since $B1-\E B1=4Kp(S_1-\mu)$, this proves the upper bound.
+
+\emph{Lower bound at $p=1$.} The scores $f_1(r)\in\{1,-2,1,0\}$ are integers, so $S_1$ is integer-valued, with standard deviation $\sigma\sim(6\log T)^{1/2}$. By Chebyshev's inequality an interval of length $4\sigma$ about the mean carries probability at least $3/4$ and contains at most $4\sigma+1$ integers, so some atom has mass at least $3/[4(4\sigma+1)]$. A distribution function with a jump of size $a$ is at Kolmogorov distance at least $a/2$ from any continuous distribution function, so $d_K\ge3/[8(4\sigma+1)]\ge c(\log T)^{-1/2}$.
+
+\emph{Curved diamonds.} Write the curved centred operator as $X+Y$, where $X$ is the flat comparison operator of Section~\ref{sec:curved} and $\E Y^2\le CK^2p\log^2T/T$ (Lemma~\ref{lem:coupling}). Since $\Var X\ge cK^2p\log T$, the ratio $\varepsilon^2=\E Y^2/\Var X$ is at most $C\log T/T$. For any $\delta>0$, $\mathbb P(X+Y\le t)$ differs from $\mathbb P(X\le t)$ by at most $\mathbb P(|Y|>\delta)$ plus the probability that $X$ lies within $\delta$ of $t$; standardising, using Chebyshev for $Y$ and the Gaussian approximation for $X$, and choosing $\delta=\varepsilon^{2/3}$ times the standard deviation of $X$, the extra error is $O(\varepsilon^{2/3})$. Restandardising by $\Var(X+Y)=\Var X(1+O(\varepsilon))$ adds $O(\varepsilon)$. \qed
+
+\begin{remark}
+The same argument with the bound $\Var S_h=O(1/p)$ of Lemma~\ref{lem:lipschitz} gives $d_K=O((\log T)^{-1/3})$ for any Lipschitz field with $\phi(x)\ne0$, uniformly in $p$; we do not know whether the exponent $1/3$ can be improved to $1/2$ for general fields.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{prop:second}}
+Let $k(\xi)=e^{-\xi}(1-2\xi+\xi^2/2)$, $G_1(t)=\int_0^tk=e^{-t}(t-t^2/2)$ and $G_2(t)=\int_0^tk^2$, so that $G_2(\infty)=3/16$. Define
+\[
+b_\star=\int_0^1\frac{G_2(t)}t\,dt+\int_1^\infty\frac{G_2(t)-3/16}t\,dt-\int_0^\infty\Bigl(\frac{G_1(t)}t\Bigr)^2dt=-\frac{13}{64}+\frac3{16}(\gamma+\log2),
+\]
+where the closed form follows by integrating the elementary terms of $G_1,G_2$ (it is confirmed to 30 digits by the supplementary script \texttt{check\_second\_order.py}). We show that $pW_n=\tfrac3{16}\log(np)+b_\star+o(1)$ uniformly over $\lambda/2\le n\le2\lambda$ when $p\to0$, $T\to\infty$ and $p\log T\to0$.
+
+Take $p\le1/2$ and write $x=pr$. Since $\log q=-p-\theta p^2$ with $\theta$ bounded, $q^r=e^{-x}(1+O(px))$, and the bracket in \eqref{eq:fp} divided by $q^r$ equals $1-2x+x^2/2+O(p(x+x^2))$. Hence
+\[
+|f_p(r)-k(pr)|\le Cp(1+pr)^3e^{-pr}.
+\]
+Summing, $\sum_{r<j}f_p(r)^2=\sum_{r<j}k(pr)^2+O(1)$ uniformly in $j$, and a Riemann sum for the function $k^2$, which has bounded variation, gives $\sum_{r<j}k(pr)^2=p^{-1}G_2(pj)+O(1)$. Therefore
+\[
+p\sum_{j\le n}\frac1j\sum_{r<j}f_p(r)^2=\sum_{j\le n}\frac1jG_2(pj)+O\bigl(p(1+\log n)\bigr).
+\]
+The function $\psi(t)=G_2(t)/t$ is bounded and of bounded variation on $(0,\infty)$, so $\sum_{j\le n}j^{-1}G_2(pj)=\sum_{j\le n}p\,\psi(pj)=\int_0^{np}\psi+O(p)$. For the means, the closed form of $\bar f_j$ gives $|\bar f_j-G_1(pj)/(pj)|\le Cpe^{-pj/2}$, and $(G_1(t)/t)^2=e^{-2t}(1-t/2)^2$ has bounded variation, so $p\sum_{j\le n}\bar f_j^{\,2}=\int_0^{np}(G_1(t)/t)^2dt+O(p)$. Subtracting, for every $n\ge1$ and $p\le1/2$,
+\begin{equation}\label{eq:pWn}
+pW_n=\int_0^{np}\Bigl(\frac{G_2(t)}t-\frac{G_1(t)^2}{t^2}\Bigr)dt+O\bigl(p(1+\log n)\bigr).
+\end{equation}
+As $np\to\infty$ the integral equals $\tfrac3{16}\log(np)+b_\star+O((1+(np)^2)e^{-2np})+o(1)$, because $G_2-3/16$ and $G_1$ decay exponentially; and on the window $\lambda/2\le n\le2\lambda$, $p\log n\le p\log(2T/p)\to0$. This proves the claim.
+
+Averaging over $N$, with the window carrying all but exponentially small probability and $\log(pN)=\log T+O_{\mathbb P}(\lambda^{-1/2})$, gives $p\,\E W_N=\tfrac3{16}\log T+b_\star+o(1)$, and $p\Var\mu_N\le CTe^{-c'T}\to0$. By \eqref{eq:exactvar}, $\Var(B1)=16K^2p\cdot p\,(\E W_N+\Var\mu_N)=3K^2p(\log T+\tfrac{16}3b_\star+o(1))$, and $\tfrac{16}3b_\star=\gamma+\log2-\tfrac{13}{12}$. On a curved diamond, Lemma~\ref{lem:coupling} gives $\Var(B^{\mathrm{curved}}1-B^{\mathrm{flat}}1)=O(K^2p\log^2T/T)$ for the flat comparison diamond of volume $V_0$, so the covariance cross term is $O(K^2p\log^{3/2}T/T^{1/2})=o(K^2p)$ and the same expansion holds with $T=KV_0$. \qed
+
+\paragraph{Fixed smearing density.}
+Identity \eqref{eq:pWn} also gives Corollary~\ref{cor:regimes}(b) for the constant field. Let $p\to0$ at fixed $T$. Then $pN\to T$ in probability with bounded error terms, and $p\log N\to0$, so $p\,\E W_N\to\int_0^T(G_2/t-G_1^2/t^2)\,dt$. For the conditional means, $\mu_n=p^{-1}g(pn)+r_n$ with $g(t)=\int_0^tG_1(s)/s\,ds$; the increments of $r_n$ are $\bar f_{n+1}-p^{-1}(g(p(n+1))-g(pn))=O(p)$, so the Poincar\'e inequality gives $\Var r_N=O(p^2\lambda)=O(pT)$, while $\Var g(pN)=g'(T)^2pT(1+o(1))$ with $g'(T)=G_1(T)/T$. Hence $p\Var\mu_N\to G_1(T)^2/T$, and $\rho\Var(B1)/K^3=16\,p\,(\E W_N+\Var\mu_N)\to c(T)$. The integrand of $c$ is nonnegative by Cauchy--Schwarz, $G_1(t)^2\le tG_2(t)$, and not identically zero, so $c(T)>0$; letting $T\to\infty$ in \eqref{eq:pWn} gives $c(T)=3(\log T+\beta)+o(1)$.
+
+\subsection{Non-constant fields on a flat diamond}
+\begin{lemma}[Lipschitz fields]\label{lem:lipschitz}
+If $\phi$ is Lipschitz on the coordinate square and $h=\phi-\phi(x)$, then $\Var S_h=O(1/p)$, with a constant depending only on the Lipschitz constant, uniformly in $0<p\le1$ and $T\ge2$.
+\end{lemma}
+\begin{proof}
+Here $|h(u,v)|\le C(u+v)=:H(u,v)$. Adding a point $z=(a,b)$ changes $S_h$ by
+\[
+\Delta_zS_h=h(z)f_p(N(P_z))+\sum_{y:\,z\in P_y}h(y)\bigl\{f_p(N(P_y)+1)-f_p(N(P_y))\bigr\}.
+\]
+The Poisson Poincar\'e inequality bounds $\Var S_h$ by $\lambda\int\E|\Delta_zS_h|^2dz$. By Lemma~\ref{lem:scores}, the Poisson generating function and Cauchy--Schwarz, $\E[e^{-cpN(P_y)-cpN(P_{y'})}]\le Ce^{-c'T(uv+u'v')}$, also after inserting either point into the other's rectangle, since inserted points only decrease the exponential. The one- and two-point Mecke identities therefore bound $\E|\Delta_zS_h|^2$ by a constant times
+\[
+H(z)^2e^{-cTab}+p^2\lambda\int_{y\ge z}H(y)^2e^{-cTuv}dy+\Bigl[T\int_{y\ge z}H(y)e^{-cTuv}dy\Bigr]^2,
+\]
+where $y=(u,v)$ ranges over the unit square and $y\ge z$ is coordinatewise. The first term integrates to $O(1/T)$ (integrate the exponential in $v$ for the $a^2$ part of $H^2$ and in $u$ for the $b^2$ part). In the second, Fubini supplies a factor $ab$ and the result is $O(p^2\lambda/T^2)=O(p/T)$. In the third, the part of $H$ proportional to $u$ contributes $T\int_a^1u\int_b^1e^{-cTuv}\,dv\,du\le c^{-1}\int_0^1e^{-cTub}\,du\le C\min(1,(Tb)^{-1})$, because the inner integral is at most $e^{-cTub}/(cTu)$; symmetrically the part proportional to $v$ is at most $C\min(1,(Ta)^{-1})$. Each squared bound integrates over $z$ to $O(1/T)$. Multiplying by $\lambda=T/p$ proves the lemma.
+\end{proof}
+Since $\Var S_1\ge c\log T/p$, the correction $S_h$ is smaller than $\phi(x)S_1$ by a factor $O((\log T)^{-1/2})$ in standard deviation, so Theorem~\ref{thm:main} holds for Lipschitz fields with $\phi(x)\ne0$ on flat diamonds. When $\phi(x)=0$ the lemma gives only the upper bound $\Var(B\phi)=O(K^3/\rho)$; Section~\ref{sec:exceptional} supplies the exact constant.
+
+\section{Curved diamonds and the continuum limit of the mean}
+\label{sec:curved}
+This section shows that curvature changes the fluctuations only at lower order, by coupling a curved sprinkling with a flat one, identifies the limit of the mean, and assembles the proofs of Theorem~\ref{thm:main} and Corollaries~\ref{cor:regimes} and~\ref{cor:consistency}.
+
+\paragraph{Axis-normalised coordinates.}
+In this section write the given chart as $(s,t)\in[0,1]^2$ with volume density $m(s,t)$, strictly positive and $C^4$ up to the boundary, and reserve $(u,v)$ for new coordinates. Put $u=A_1(s)/A_1(1)$ and $v=A_2(t)/A_2(1)$, with $A_1,A_2$ as in \eqref{eq:energy}. Each new coordinate is proportional to the volume swept along one past null ray, and the order is still the coordinatewise order. The volume density becomes $V_0\,\omega(u,v)$ with
+\[
+V_0=\frac{A_1(1)A_2(1)}{m(0,0)},\qquad\omega=\frac{m(s,t)\,m(0,0)}{m(s,0)\,m(0,t)},
+\]
+so $\omega(u,0)=\omega(0,v)=1$ and
+\[
+\omega(u,v)=1+uv\,\Theta(u,v),\qquad\Theta(u,v)=\int_0^1\!\!\int_0^1\omega_{uv}(au,bv)\,da\,db .
+\]
+$\Theta$ has two bounded derivatives. The \emph{comparison diamond} is the flat diamond with volume element $V_0\,du\,dv$; in what follows $T=KV_0$. The physical volume $V$ differs from $V_0$, but $\log(KV)-\log(KV_0)$ is a constant.
+
+\begin{lemma}[Thinning contraction]\label{lem:thinning}
+Let $\Psi$ be a square-integrable function of a Poisson process $\eta$ of intensity $p\mu$, realised as an independent $p$-thinning of a Poisson process $\eta_{\mathrm{fine}}$ of intensity $\mu$. Then $\Var\E(\Psi\mid\eta_{\mathrm{fine}})\le p\Var\Psi$.
+\end{lemma}
+\begin{proof}
+Let $g_j$ be the order-$j$ kernels of the Poisson chaos expansion of $\Psi$ with respect to $\eta$ \cite{lp}, so that $\Var\Psi=\sum_{j\ge1}j!\,\|g_j\|^2_{L^2((p\mu)^j)}$. Conditional expectation given the fine process sends the order-$j$ compensated multiple integral with respect to $\eta$ to the order-$j$ compensated multiple integral with respect to $\eta_{\mathrm{fine}}$ with kernel $p^jg_j$. This holds for products of centred counts of pairwise disjoint sets by independent thinning, and extends by the multiple-integral isometry and density. The variance contribution of order $j$ is therefore multiplied by $p^j\le p$.
+\end{proof}
+This is the chaos form of the thinning (Mehler) semigroup.
+
+\begin{lemma}[Coupling]\label{lem:coupling}
+For every bounded field $\phi$, $\Var(B^{\mathrm{curved}}\phi-B^{\mathrm{flat}}\phi)\le C\|\phi\|_\infty^2K^2p\,\log^2T/T$, where $B^{\mathrm{flat}}$ is evaluated on the comparison diamond with the same coordinate-labelled field and the two sprinklings are coupled as below. The constant depends only on bounds for $m$, $1/m$ and their derivatives through order four.
+\end{lemma}
+\begin{proof}
+\emph{Coupling at the smearing density.} At density $K$ let the two processes share a core process $\Pi_c$ of intensity $T\min(1,\omega)$ and add independent Poisson processes $\Pi_+$ and $\Pi_-$ of intensities $T(\omega-1)_+$ and $T(1-\omega)_+$; the curved process is $\Pi_c\cup\Pi_+$ and the flat one is $\Pi_c\cup\Pi_-$. The discrepancy process $\Pi_\pm=\Pi_+\cup\Pi_-$ has intensity at most $CTuv$ and is independent of the core. Let $\Psi$ be the difference (curved minus flat) of the unsmeared layer sums $\sum_yc_{k_y}\phi(y)$. A common point has equal scores in the two processes when its interval contains no discrepancy point, and both scores vanish when its core count exceeds two; a point of only one process can contribute only if its core count is at most two. Since $|c_k|\le2$,
+\[
+|\Psi|\le4\|\phi\|_\infty(Z_1+Z_2),\quad
+Z_1=\sum_{z\in\Pi_\pm}\mathbf 1\{\Pi_c(P_z)\le2\},\quad
+Z_2=\sum_{y\in\Pi_c}\mathbf 1\{\Pi_c(P_y)\le2\}\,\mathbf 1\{\Pi_\pm(P_y)\ge1\}.
+\]
+With $\xi=Tuv$ and $T\ge2$, the probability that a core count is at most two is at most $Ce^{-c\xi}$, by positivity of $\omega$; for two locations the joint probability is at most $Ce^{-c(\xi+\xi')}$ by Cauchy--Schwarz, and these bounds survive the insertion of further core points. Let $I_\ell=\int(Tuv)^\ell e^{-cTuv}du\,dv$; then $I_\ell=O_\ell(\log T/T)$, from the product integral $T^{-1}\int_0^T\xi^\ell e^{-c\xi}\log(T/\xi)\,d\xi$. The diagonal and two-point Mecke identities give
+\[
+\E Z_1^2\le C(I_1+I_1^2),\qquad\E Z_2^2\le C(I_2+T\,I_2I_0).
+\]
+For the diagonal term of $Z_2$ the discrepancy probability is bounded by its expected count $CT(uv)^2=C\xi^2/T$; for distinct pairs the probability of both discrepancy events is bounded by the same expression for the first point alone, and independence of core and discrepancy processes gives the product form. Hence $\E\Psi^2\le C\|\phi\|_\infty^2\log^2T/T$.
+
+\emph{Transfer to the sprinkling density.} Realise the three processes at density $\rho$ and retain each point independently with probability $p$. Binomial thinning at each point gives $\E(\Psi\mid\text{fine processes})=p(S^{\mathrm{curved}}_\phi-S^{\mathrm{flat}}_\phi)$ with the smeared scores, so $B^{\mathrm{curved}}\phi-B^{\mathrm{flat}}\phi=4K\,\E(\Psi\mid\text{fine})$. The three independent processes form one Poisson process on a marked space, so Lemma~\ref{lem:thinning} gives $\Var(B^{\mathrm{curved}}\phi-B^{\mathrm{flat}}\phi)\le16K^2p\Var\Psi$.
+\end{proof}
+
+\begin{lemma}[Kernel integrals]\label{lem:kernel}
+Let $b$ be a polynomial times $e^{-\xi}$ with $\int_0^\infty b=0$, and let $H$ be $C^2$ on the unit square. Then
+\[
+T\int_0^1\!\!\int_0^1b(Tuv)H(u,v)\,du\,dv=-H(0,0)\int_0^\infty b(\xi)\log\xi\,d\xi+O(\log T/T).
+\]
+\end{lemma}
+\begin{proof}
+For constant $H$ use the product integral $\int_0^Tb(\xi)\log(T/\xi)\,d\xi$ and replace the upper limit by infinity at exponentially small cost, including the discarded multiple of $\log T\int_0^\infty b=0$. Decompose $H-H(0,0)$ into its two axis increments and a remainder bounded by $Cuv$; the remainder contributes $O(\log T/T)$. For the increment $a(u)=H(u,0)-H(0,0)$, integrating in $v$ gives $\int_0^1(a(u)/u)\int_0^{Tu}b\,du$; since $a(u)/u$ is bounded and the primitive of $b$ decays exponentially, this is $O(1/T)$. The other axis is symmetric.
+\end{proof}
+
+\begin{lemma}[Mean]\label{lem:mean}
+If $m,\phi\in C^4$ on the closed square, then $\E B\phi=\Q\phi(x)+O(\log T/T)$ for fixed geometry; no vanishing condition on the far edges of the diamond is needed.
+\end{lemma}
+\begin{proof}
+Let $W(u,v)=\int_{P_{(u,v)}}\omega=uv(1+uv\Lambda(u,v))$ with $\Lambda(u,v)=\int_0^1\!\int_0^1ab\,\Theta(au,bv)\,da\,db$, so $\Lambda(0,0)=\Theta(0,0)/4$. A point at $y$ has a Poisson count of mean $\rho V_0W(y)$ in its interval, and $\E f_p(N)=k(p\nu)$ for $N\sim\mathrm{Pois}(\nu)$, because a $p$-thinning of a Poisson count is Poisson with mean $p\nu$. By the Mecke formula,
+\[
+\E B\phi=-2K\phi(x)+\frac{4T^2}{V_0}\int\omega\,\phi\,k(TW)\,du\,dv .
+\]
+With $\xi=Tuv$, uniform Taylor expansion gives $\omega\,k(TW)=k(\xi)+uv\{\Theta k(\xi)+\xi\Lambda k'(\xi)\}+O((uv)^2(1+\xi)^Ce^{-c\xi})$; the remainder uses $TW/\xi\in[\min\omega,\max\omega]$ and contributes $O(\log T/T)$. Decompose $\phi=\phi(x)+a(u)+d(v)+uvL(u,v)$ with $a(0)=d(0)=0$ and $L(0,0)=\phi_{uv}(0,0)$. The constant field contributes $-2K+\tfrac{4T^2}{V_0}\int k(Tuv)=2K(T-1)e^{-T}$ as in Section~\ref{sec:flat}. The $a$-term is $(4T^2/V_0)\int_0^1a(u)(1-Tu/2)e^{-Tu}du=O(1/T)$, because $\int_0^\infty z(1-z/2)e^{-z}dz=0$ and $a(u)=a'(0)u+O(u^2)$; similarly for $d$. For the mixed term apply Lemma~\ref{lem:kernel} with $b_1(\xi)=\xi k(\xi)$, for which $\int b_1=0$ and $\int b_1\log\xi=1/2$ (differentiate the gamma integral at integer points). For the curvature correction the kernels are $b_1$ and $b_2(\xi)=\xi^2k'(\xi)$, with $\int b_2=0$ and $\int b_2\log\xi=-1$ by parts. Hence
+\begin{align*}
+\E B\phi&=-\frac2{V_0}\phi_{uv}(0,0)+\frac4{V_0}\phi(x)\Bigl(-\tfrac12\Theta(0,0)+\Lambda(0,0)\Bigr)+O(\log T/T)\\
+&=-\frac2{V_0}\phi_{uv}(0,0)-\frac{\Theta(0,0)}{V_0}\phi(x)+O(\log T/T).
+\end{align*}
+For the metric $-2V_0\omega\,du\,dv$, $\Box\phi=-2\phi_{uv}/(V_0\omega)$ and $R=2\partial_u\partial_v\log\omega/(V_0\omega)$. At the tip $\omega=1$, both first derivatives of $\omega$ vanish and $\omega_{uv}=\Theta(0,0)$, so $R(x)=2\Theta(0,0)/V_0$ and the limit is $\Box\phi(x)-\tfrac12R(x)\phi(x)$.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:main} and Corollaries~\ref{cor:regimes} and~\ref{cor:consistency}}
+\emph{Theorem~\ref{thm:main}.} For flat diamonds the theorem was proved in Section~\ref{sec:flat}. On a fixed curved diamond, Lemma~\ref{lem:coupling} shows that the curved operator differs from the flat comparison operator by a variable with variance $O(K^2p\log^2T/T)$, which is $o(K^2p\log T)$; the flat variance is at least $3\phi(x)^2K^2p\log T(1+o(1))$. Hence the variance asymptotics and the Gaussian limit transfer, uniformly over sequences $0<p\le1$, with $T=KV_0$; replacing $V_0$ by $V$ inside the logarithm does not change the leading term.
+
+\emph{Corollary~\ref{cor:regimes}.} Part (a) is Theorem~\ref{thm:main} with $p=1$. In part (b), $T$ is fixed. The upper bound $\Var(B\phi)\le CK^2p=CK^3/\rho$ follows from Lemmas~\ref{lem:Wn} and~\ref{lem:lipschitz} (with $\Var\mu_N=O(1/p)$) on the flat comparison diamond and from Lemma~\ref{lem:coupling}; for bounded $T$ one may also use $|\Sigma|\le2N_K$ for the unsmeared sum and Lemma~\ref{lem:thinning}. The limit for the constant field was proved at the end of Section~\ref{sec:flat}. For (c), the flat law depends on the geometry only through $\lambda=\rho V$ and $p$ (Lemma~\ref{lem:ranks}), so Theorem~\ref{thm:main} applies along $V\to\infty$ at fixed $K$ and $\rho$. For (d) on a flat diamond, $K^3\log T/\rho=T^3\log T/(nV^2)$; with $T=n^a$ this is $an^{3a-1}\log n/V^2$, which tends to zero exactly when $a<1/3$, and with $T^3=c^3n/\log n$ it equals $c^3(\log T/\log n)/V^2\to c^3/(3V^2)$, which the factor $96(2-p)^{-5}\to3$ turns into $c^3/V^2$. On a curved diamond $T=KV_0$ and the same computation gives the threshold $a<1/3$ and the limit $c^3\phi(x)^2V/V_0^3$.
+
+\emph{Corollary~\ref{cor:consistency}.} By Lemma~\ref{lem:mean} the bias tends to zero because $T\to\infty$. If $a_T^2=K^3\log T/\rho\to0$, Theorem~\ref{thm:main} gives $\Var(B\phi)\to0$, hence convergence in mean square and in probability. Conversely, suppose $a_T^2\not\to0$ and pass to a subsequence with $a_T^2\to a_\infty\in(0,\infty]$. If $a_\infty<\infty$, the standardised Gaussian limit and the vanishing bias give $\liminf\mathbb P(|B\phi-\Q\phi(x)|>\varepsilon)>0$ for small $\varepsilon$. If $a_\infty=\infty$, the standard deviation diverges and the Gaussian limit gives $\mathbb P(|B\phi-\Q\phi(x)|<\varepsilon)\to0$ for every $\varepsilon$. Either way consistency fails. For $\widehat R=-2B1$ take $\phi\equiv1$, for which $\Q1=-R/2$.
+
+\section{Fields that vanish at the observation event}
+\label{sec:exceptional}
+This section proves Theorem~\ref{thm:exceptional} and Propositions~\ref{prop:intrinsic} and~\ref{prop:tips}. When $\phi(x)=0$ the logarithmic term cancels, and the next variance term is carried by the field along the two past null rays.
+
+Throughout we use the axis-normalised coordinates of Section~\ref{sec:curved}, in which $\mathcal E_x(\phi)=\int_0^1\phi(u,0)^2du/u+\int_0^1\phi(0,v)^2dv/v$, and $T=KV_0$. By Lemma~\ref{lem:coupling} the centred curved operator differs from the centred flat comparison operator by $O(K\sqrt p\,\log T/\sqrt T)$ in $L^2$, which is $o(K\sqrt p)$; so for parts (a)--(c) it suffices to work on the flat comparison diamond. Let $\Sigma_T(\psi)$ be the unsmeared layer sum $\sum_yc_{k_y}\psi(y)$ on a Poisson process of intensity $T$ per unit coordinate area (density $K$). Then $B\psi=-2K\psi(x)+4K\,\E(\Sigma_T(\psi)\mid\text{fine process})$.
+
+\subsection{Proof of Theorem~\ref{thm:exceptional}(a)}
+The first chaos kernel of $\Sigma_T(\psi)$ is its expected add-one cost. With $k$ the Poisson average of the unsmeared score and $k'$ the average of its forward difference,
+\[
+d_{T,\psi}(u,v)=\psi(u,v)\,k(Tuv)+T\int_u^1\!\!\int_v^1\psi(a,b)\,k'(Tab)\,db\,da,
+\]
+because, by the Mecke identity, inserting a point at $(u,v)$ changes the scores of exactly the points $(a,b)$ with $a>u$, $b>v$. By Lemma~\ref{lem:thinning} and its proof, conditioning on the fine process multiplies the first-chaos variance $T\int d_{T,\psi}^2$ by $p$ and all higher chaoses together contribute at most $p^2\Var\Sigma_T(\psi)$.
+
+\emph{Strip fields.} First let $\psi$ vanish for $u<\delta$, with $\delta>0$ fixed. Put $v=y/T$. By dominated convergence, for $0<u<1$ and $y>0$,
+\[
+d_{T,\psi}(u,y/T)\longrightarrow g_y(u)-\int_u^1g_y(a)\frac{da}a,\qquad g_y(a)=\psi(a,0)\,k(ay);
+\]
+for the integral term substitute $z=Tb$ and integrate $k'(az)$ from $y$ to infinity. The kernels, extended by zero for $y>T$, are bounded by $C_\delta e^{-c\delta y}$, by integrating the exponential envelope of $k'$ first in $z$ and then over $a\ge\max(u,\delta)$; the variable $u$ ranges over all of $(0,1)$, including $u<\delta$. Let $J(u)=\int_u^1g_y(a)\,da/a$. Integrating $(uJ^2)'=J^2-2Jg_y$ over $(0,1)$, with both endpoint terms zero because $J(1)=0$ and $g_y$ vanishes near $0$, gives $\int_0^1(g_y-J)^2du=\int_0^1g_y^2du$. Consequently
+\[
+\lim_{T\to\infty}T\int d_{T,\psi}^2\,du\,dv=\int_0^\infty\!\!\int_0^1g_y(u)^2\,du\,dy=\frac3{16}\int_0^1\psi(u,0)^2\frac{du}u,
+\]
+using $\int_0^\infty k^2=3/16$. A field supported in $v\ge\delta$ gives the analogous formula on the other ray, and the two kernels are asymptotically orthogonal in $L^2(T\,du\,dv)$ because their product is at most $C_\delta e^{-c\delta T(u+v)}$.
+
+\emph{Localisation.} For a general $\phi$ with $\phi(x)=0$ choose a cutoff $0\le\chi\le1$ equal to $0$ on $[0,\delta]$ and $1$ on $[2\delta,1]$, and write $\phi=\psi_1+\psi_2+r$ with $\psi_1=\chi(u)\phi$, $\psi_2=(1-\chi(u))\chi(v)\phi$ and the remainder $r$ supported in $[0,2\delta]^2$. At fixed $\delta$ the second moments of $\Sigma_T(\psi_1)$ and $\Sigma_T(\psi_2)$ are bounded: contributing points with $u\ge\delta$ have predecessor count at most two, $T\int_{u\ge\delta}e^{-cTuv}\le C_\delta$, and the diagonal and pair Mecke terms are bounded using $Ce^{-cTuv}$ and $Ce^{-cT(uv+u'v')}$ (the smaller of two one-point bounds, with $c$ reduced; inserted points only increase counts). Hence the higher-chaos contribution, divided by $K^2p$, is $O(p)$ at fixed $\delta$. For the remainder, $|r(u,v)|\le C(u+v)$; rescaling $[0,2\delta]^2$ to the unit square and putting $\tau=4\delta^2T$, the field envelope becomes $C\delta(a+b)$, and for $j=1,2$, $\tau\int_0^1\!\int_0^1(a+b)^je^{-c\tau ab}\,da\,db\le C_j$ uniformly in $\tau$ (for the $a^j$ term integrate first in $b$). The same Mecke estimates give $\E\Sigma_T(r)^2\le C\delta^2$, so by Lemma~\ref{lem:thinning} the remainder contributes at most $C\delta K\sqrt p$ to the centred operator in $L^2$, uniformly in $T$ and $p$. Letting $T\to\infty$ and $p\to0$ and then $\delta\to0$, the cut-off traces converge in the energy integrals, and with the factor $16$ from $(4K)^2$ we obtain $\Var(B\phi)/(K^2p)\to16\cdot\tfrac3{16}\mathcal E_x(\phi)=3\mathcal E_x(\phi)$.
+
+\emph{Gaussian limit.} The fine first chaos of the two strip fields, divided by $K\sqrt p$, is a compensated Poisson integral at intensity $T/p$ with deterministic integrand $4\sqrt p\,(d_{T,\psi_1}+d_{T,\psi_2})$. Its supremum tends to zero by the strip bounds and its variance tends to the cut-off trace variance, so expanding the compensated Poisson characteristic exponent to second order gives a centred Gaussian limit (degenerate if the variance is zero). The higher-chaos and remainder bounds let $\delta\to0$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:exceptional}(b) and (c)}
+We use a standard approximation principle: if $X_T=Y_{T,\epsilon}+E_{T,\epsilon}$ with $\sup_T\|E_{T,\epsilon}\|_2\le\epsilon$, if for each fixed $\epsilon$ the variables $Y_{T,\epsilon}$ converge in law to $Y_\epsilon$ with convergence of second moments, and if $Y_\epsilon\to Y$ in $L^2$ as $\epsilon\to0$, then $X_T$ converges in law to $Y$ and $\E X_T^2\to\E Y^2$. (Convergence in law follows by testing against bounded Lipschitz functions; the second moments satisfy $|\,\|X_T\|_2-\|Y_{T,\epsilon}\|_2|\le\epsilon$.)
+
+Let $p\to p_0\in(0,1]$. By the localisation above, $X_T=(B\phi-\E B\phi)/(K\sqrt p)$ differs from the corresponding variable for the two strip fields by at most $C\delta$ in $L^2$, uniformly in $T$ and $p$. Consider the strip field $\psi=\psi_1$, supported in $u\ge\delta$, on the flat fine process of intensity $\lambda=T/p$ per unit area. The change of variable $z=\lambda v$ maps it to a unit-intensity Poisson process on $(0,1]\times(0,\lambda]$, which we extend to the half-strip $(0,1]\times(0,\infty)$; atoms outside do not affect the predecessor counts of existing atoms. A point at $(u,z)$ then has a Poisson predecessor count with mean $uz$, and for $p$ bounded below Lemma~\ref{lem:scores} gives $\E|f_p(N)|^j\le C_je^{-cuz}$ for $j=1,2,4$, also after inserting other points. By the diagonal and two-point Mecke formulas the contribution of atoms with $z>z_0$ to the strip sum is $o_{z_0\to\infty}(1)$ in $L^2$, uniformly in $T$ (integrate $e^{-c\delta z}$ and its two-point product). At fixed $z_0$ only atoms in a bounded region contribute, with all moments bounded uniformly; so the truncated variables have uniformly bounded fourth moments, and their second moments converge whenever they converge in law. By dominated convergence we may replace the field value $\psi(u,z/\lambda)$ by $\psi(u,0)$ and $p$ by $p_0$ in the truncated sum.
+
+For the two strips together, the truncated sums depend on the process in the slivers $v\le z_0/\lambda$ and $u\le z_0/\lambda$, which share a square of expected occupancy $z_0^2/\lambda\to0$. Replacing one copy of this square by an independent copy makes the two restrictions independent and changes the sums with probability tending to zero; with bounded fourth moments, second moments converge as well. Letting $z_0\to\infty$ recovers independent half-strip limits. Finally extend the unit-intensity process to the quadrant $(0,\infty)^2$ beyond $u\le1$, which leaves the relevant predecessor counts unchanged. By Proposition~2 of Gnedin \cite{gnedin}, for a unit Poisson process in the quadrant the projections onto one axis of the sets of atoms of initial rank $k=1,2,\ldots$ (Gnedin's $k$-records, which have exactly $k-1$ atoms strictly south-west of them, see his Section~2) are independent Poisson processes of intensity $dt/t$. Atoms with exactly $r$ predecessors are the $(r+1)$-records, so their projections $\Pi_{1,r}$, $r\ge0$, are independent Poisson processes of intensity $du/u$ on $(0,1]$, and the strip sum becomes $\sum_rf_{p_0}(r)\int\psi(u,0)\,\Pi_{1,r}(du)$. With one independent family per ray, compensation and the factor $4\sqrt{p_0}$ give the displayed limit for the cut-off fields. Letting $\delta\to0$ uses the uniform remainder bound and the Poisson isometry on the limit side, and the approximation principle gives convergence in law and of variances. The limit variance is $16p_0\sum_rf_{p_0}(r)^2\,\mathcal E_x(\phi)=16p_0A_{p_0}\mathcal E_x(\phi)=96(2-p_0)^{-5}\mathcal E_x(\phi)$; its fourth cumulant is the displayed positive number when $\mathcal E_x(\phi)>0$, so it is not Gaussian. In the axis-normalised chart $a_1(t)=\phi(t,0)$ and $a_2(t)=\phi(0,t)$, which are the traces in volume-proportional parameters.
+
+For an arbitrary sequence of retention fractions, every subsequence has a further subsequence along which $p$ converges in $[0,1]$; parts (a) and (b) give $\Var(B\phi)/(K^2p)-96(2-p)^{-5}\mathcal E_x(\phi)\to0$ along it (for $p\to0$, $96(2-p)^{-5}\to3$). This proves (b). For (c), $96(2-p)^{-5}\in[3,96]$, so the variance tends to zero exactly when $K^2p=K^3/\rho\to0$; along a subsequence with $K^3/\rho$ bounded away from zero, the limit law (Gaussian or Poisson-integral) has positive variance and so positive probability outside a neighbourhood of zero. \qed
+
+\subsection{Proof of Theorem~\ref{thm:exceptional}(d)}
+Here we work in the original chart with volume density $m$, $m_0=m(0,0)$, $d\mu_K=Km\,du\,dv$ and $T_0=Km_0$; $\log T_0$ and $\log T$ differ by a constant. A smooth field vanishing on both null rays has the form $M\psi$, because $\phi/(uv)$ and $M/(uv)$ extend continuously (average the mixed derivatives over the rectangle) and $M/(uv)$ is positive.
+
+Let $\Sigma$ be the unsmeared layer sum at density $K$ with field $K\phi$, so that $B\phi=4\E(\Sigma\mid\text{fine})$ (the tip term vanishes). Its first chaos kernel is
+\[
+H_K(z)=\E\Delta_z\Sigma=K\phi(z)\,k(KM(z))+\int_{y\ge z}K\phi(y)\,k'(KM(y))\,d\mu_K(y).
+\]
+\emph{Variance bound.} Add a point $z$ and apply Poisson Poincar\'e and the diagonal and two-point Mecke formulas to its effect on the other summands; the unsmeared difference is bounded and vanishes for counts above two. With $\xi_y=T_0u v$ for $y=(u,v)$ we have $KM(y)\asymp\xi_y$, $|K\phi(y)|\le C\xi_y$ and joint low-count probabilities at most $Ce^{-c(\xi_y+\xi_{y'})}$, so
+\[
+\E|\Delta_z\Sigma|^2\le C\Bigl[\xi_z^2e^{-c\xi_z}+\int_{y\ge z}\xi_y^2e^{-c\xi_y}d\mu_K(y)+\Bigl(\int_{y\ge z}\xi_ye^{-c\xi_y}d\mu_K(y)\Bigr)^2\Bigr].
+\]
+Scaling $y=(a\alpha,b\beta)$ for $z=(a,b)$ and enlarging to the quadrant bounds each integral by a constant times $\int_{\xi_z}^\infty t^je^{-ct}\log(t/\xi_z)\,dt$, $j=1,2$. Hence the display is at most $J(\xi_z)^2$ with $J(\xi)=Ce^{-c'\xi}(1+|\min(0,\log\xi)|)$, also $|H_K(z)|\le J(\xi_z)$, and $\int J(\xi_z)^jd\mu_K(z)=O(\log T_0)$ for $j=1,2,3$. In particular $\Var\Sigma=O(\log T_0)$.
+
+\emph{First-chaos energy.} Use $\xi=T_0ab$ and $\theta=-\log a/\log T_0$ as coordinates for $z=(a,b)$; then $T_0\,da\,db=\log T_0\,d\theta\,d\xi$. For fixed $\xi>0$ and $0<\theta<1$, both $a,b\to0$ and $KM(z)\to\xi$; in the integral for $H_K$ set $y=(a\alpha,b\beta)$, so that $KM(y)\to\xi\alpha\beta$ and $d\mu_K(y)/(d\alpha\,d\beta)\to\xi$, with the exponential bounds dominating on the quadrant. Hence $H_K(z)\to\psi(x)\kappa_1(\xi)$ with
+\[
+\kappa_1(\xi)=\xi k(\xi)+\int_\xi^\infty tk'(t)\log(t/\xi)\,dt=\tfrac12e^{-\xi}(1+3\xi-5\xi^2+\xi^3),
+\]
+by parts, using $\int_\xi^\infty k=e^{-\xi}(\xi^2/2-\xi)$. For fixed $\xi\le T_0$ the range of $\theta$ is $[0,(1-\log\xi/\log T_0)_+]$, of length at most $1+|\min(0,\log\xi)|$ when $T_0\ge e$, so the envelope gives an integrable majorant and dominated convergence (first in $\theta$, then in $\xi$) yields
+\[
+(\log T_0)^{-1}\int H_K^2\,d\mu_K\to\psi(x)^2\int_0^\infty\kappa_1^2=\tfrac{11}{32}\psi(x)^2 .
+\]
+\emph{Conclusion.} Under conditional thinning the first-chaos variance is multiplied by $p$ and the higher chaoses contribute at most $p^2\Var\Sigma=O(p^2\log T_0)$, which is negligible as $p\to0$. The fine first chaos is a compensated Poisson integral with integrand $pH_K$ at intensity $\mu_K/p$; the ratio of its third absolute integrand moment to the $3/2$ power of its variance is $O(\sqrt{p/\log T_0})$, which gives the Gaussian limit. Restoring the factor $4^2$ gives $\Var(B\phi)\sim16\cdot\tfrac{11}{32}\psi(x)^2p\log T_0=\tfrac{11}2\psi(x)^2p\log T_0$. The consistency statement follows by the subsequence argument of Corollary~\ref{cor:consistency}; the result is proved only for $p\to0$, since at fixed $p$ the higher chaoses are not negligible.
+
+Finally, when $m,\phi\in C^4$, Lemma~\ref{lem:mean} gives $\E B\phi\to\Q\phi(x)$, which yields the last sentence of Theorem~\ref{thm:exceptional}. Without this regularity the mean can diverge although the variance vanishes; for example $\phi=\min(u,v)$ on a flat diamond of unit volume, with $p=K^{-3}$, has variance $O(K^3/\rho)=O(K^{-1})\to0$ but $\E B\phi\sim-\tfrac{\sqrt\pi}2\sqrt K$. \qed
+
+\subsection{Proofs of Propositions~\ref{prop:intrinsic} and~\ref{prop:tips}}
+\emph{Proposition~\ref{prop:intrinsic}.} The operator is linear in the field, so $B\phi-\phi(x)B1=B[\phi-\phi(x)]$, and both evaluations use the same interval counts. The field $\phi-\phi(x)$ is $C^4$ and vanishes at $x$, so Lemma~\ref{lem:mean} gives the mean $\Q[\phi-\phi(x)](x)=\Box\phi(x)$, and Theorem~\ref{thm:exceptional}(b) gives the variance. If in addition $m,\phi\in C^6$, Theorem~\ref{thm:bias}(a) shows that the leading bias coefficient is $\mathcal C(\phi,g)-\phi(x)\mathcal C(1,g)$.
+
+\emph{Proposition~\ref{prop:tips}.} Choose pairwise disjoint small past diamonds of the tips and smooth cutoffs supported in them that equal one near each tip. Multiplying each field by its cutoff gives an estimator that depends only on the Poisson process inside that diamond, because every contributing interval lies inside it; these estimators are independent at each density. The difference from the original estimator is the operator applied to a field vanishing at the tip, whose variance is $O(K^2p)$ by Lemma~\ref{lem:lipschitz} and the coupling, smaller than the leading $K^2p\log T$ by a factor $(\log T)^{-1}$. The jointly standardised estimators therefore converge to independent standard normal variables. This is a statement about finitely many fixed events; it implies nothing about integrals of the operator over spacetime, whose fluctuations involve pairs of nearby events. \qed
+
+\section{Bias and its correction}
+\label{sec:bias}
+This section proves Theorem~\ref{thm:bias} on the bias of the operator and Theorem~\ref{thm:cross} on the correlations between smearing scales, and then discusses the resulting cost of bias correction.
+
+\subsection{Proof of Theorem~\ref{thm:bias}(a): the covariant logarithmic coefficient}
+Use the axis-normalised coordinates of Section~\ref{sec:curved}, write $\zeta=uv$, $\xi=T\zeta$ with $T=KV_0$, $\omega=1+\zeta\Theta$ and $W=\zeta(1+\zeta\Lambda)$. Assume $m,\phi\in C^6$. Then
+\[
+\omega\phi\,k(TW)=\phi\Bigl[k+\zeta(\Theta k+\Lambda\xi k')+\zeta^2\bigl(\Theta\Lambda\xi k'+\tfrac12\Lambda^2\xi^2k''\bigr)\Bigr]+O\bigl(\zeta^3(1+\xi)^Ce^{-c\xi}\bigr),
+\]
+with all kernels evaluated at $\xi$; after integration and multiplication by $T^2$ the error is $O(\log T/T^2)$.
+
+\emph{Coefficient-extraction rule.} The $\log T/T$ term of the mean comes only from the balanced Taylor coefficients of order $u^2v^2$. First split the coefficient of $k$ in the zeroth-order term into its constant, its two single-variable axis increments, and $\zeta L_1(u,v)$; the constant and the axis increments contribute $O(1/T)$ or less to the difference from the continuum mean, as in Lemma~\ref{lem:mean}. Next, every term $T^2\int\zeta H(u,v)\,b(T\zeta)$ with $b=k$ or $b=\xi k'$ has $\int_0^\infty\xi b(\xi)\,d\xi=0$; splitting $H=H(0,0)+a(u)+d(v)+\zeta L_2(u,v)$ in the same way, the constant gives a continuum term with exponentially small truncation error and each axis increment contributes $O(1/T)$ by the zero-moment primitive argument. All remaining terms have the form
+\[
+T^2\int\zeta^2H(u,v)\,b(T\zeta)\,du\,dv=\frac{\log T}T\,H(0,0)\int_0^\infty\xi^2b(\xi)\,d\xi+O(T^{-1}):
+\]
+for constant $H$ this is the product integral $T^{-1}\int_0^T\xi^2b(\xi)\log(T/\xi)\,d\xi$, and for the rest $|H-H(0,0)|\le C(u+v)$ while $T\int(Tuv)^2|b(Tuv)|\,u\,du\,dv=O(1)$ (integrate first in $v$), and symmetrically.
+
+\emph{The coefficients.} Write $f_{ij}=[u^iv^j]\phi$ and $d_{ij}=[u^iv^j](\omega-1)$ for Taylor coefficients at the origin (factorials included), and $d=d_{11}$. In $W/\zeta-1$ each $d_{ij}$ is divided by $(i+1)(j+1)$. The balanced coefficients multiplying $k$, $\xi k'$ and $\xi^2k''$ are
+\begin{align*}
+A_0&=f_{22}+d\,f_{11}+d_{21}f_{01}+d_{12}f_{10}+d_{22}f_{00},\\
+A_1&=\tfrac14d\,(f_{11}+d\,f_{00})+\tfrac16(d_{21}f_{01}+d_{12}f_{10})+\tfrac19d_{22}f_{00},\\
+A_2&=d^2f_{00}/32,
+\end{align*}
+and the moments $\int\xi^2k$, $\int\xi^3k'$, $\int\xi^4k''$ equal $2,-6,24$ by parts. Restoring the factor $4/V_0$ of the mean and $T=KV_0$, the coefficient of $\log T/K$ is $4(2A_0-6A_1+24A_2)/V_0^2$, that is
+\[
+\frac{8f_{22}+2d\,f_{11}+4(d_{21}f_{01}+d_{12}f_{10})+(16d_{22}/3-3d^2)f_{00}}{V_0^2}.
+\]
+With $\Box=-2(V_0\omega)^{-1}\partial_u\partial_v$ and $R=2(V_0\omega)^{-1}\partial_u\partial_v\log\omega$, at the origin
+\begin{align*}
+V_0^2\Box^2\phi&=16f_{22}-4d\,f_{11},& V_0^2R\,\Box\phi&=-4d\,f_{11},\\
+V_0^2\nabla_aR\,\nabla^a\phi&=-4(d_{21}f_{01}+d_{12}f_{10}),& V_0^2\Box R&=-16d_{22}+12d^2,\qquad V_0R=2d,
+\end{align*}
+and substitution gives $\mathcal C(\phi,g)=\tfrac12\Box^2\phi-\nabla_a(R\nabla^a\phi)+(\tfrac14R^2-\tfrac13\Box R)\phi$. Two independent checks: for $\omega=(1-buv)^{-2}$ with $b<1$ and $\phi=1$ the curvature is the constant $4b/V_0$ and the coefficient reduces to $4b^2/V_0^2$; for $\omega=1$ and $\phi=(uv)^2$ it is $8/V_0^2$, which the product integral with $\int\xi^2k=2$ gives directly. Replacing $V_0$ by the physical volume inside $\log T$ changes only the $O(K^{-1})$ term. The coefficient has the units of the field times an inverse length to the fourth power, as it must. \qed
+
+\begin{remark}[An oracle smearing scale]
+If $\phi(x)\ne0$ and $\mathcal C(\phi,g)(x)=c_*\ne0$, then in the mesoscopic regime the mean-square error of $B\phi$ is $c_*^2(\log T)^2/K^2+3\phi(x)^2K^3\log T/\rho$ to leading order. Balancing the two terms gives the first-order choice $K\sim[2c_*^2\rho\log(\rho V_0)/(45\phi(x)^2)]^{1/5}$, at which the leading mean-square error is of order $\rho^{-2/5}(\log\rho V_0)^{8/5}$; the neglected $O(K^{-1})$ bias term changes this by a relative factor $O(1/\log\rho)$. The choice depends on the unknown local derivatives in $c_*$, so it is a guide to orders of magnitude rather than a usable rule.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:bias}(b) and (c): the full expansion}
+The proof of (b) is written as a detailed outline: each step is a routine Taylor or change-of-variable estimate, and we indicate the estimate rather than writing every remainder.
+Fix $j\ge1$ and bounds $\Gamma$, $c_-$ as in the statement; all constants below depend only on them. Split the field with fixed smooth cutoffs into a neighbourhood of the origin and two strips, one bounded away from $u=0$ and one from $v=0$.
+
+\emph{Strips.} On a strip $u\ge\delta$, write the mean as an integral in $(u,v)$ and substitute the interval volume $M=V_0W(u,v)$ for $v$. Its derivative in $v$ is bounded below uniformly, and so is its value at the far edge $v=1$. Taylor expansion of the transformed amplitude at $M=0$ through degree $j$, followed by the substitution $\xi=KM$, gives an expansion in powers of $K^{-1}$ with remainder $O(K^{-j})$ after the prefactor $K^2$; the identities $\int k=\int\xi k=0$ remove the two lowest terms. The second strip is symmetric.
+
+\emph{Corner.} Near the origin use $a=u$ and $b=M(u,v)/(V_0u)$, extended to $u=0$ by averaging the density: the Jacobian is controlled by $u^{-1}\int_0^u m(t,v)\,dt$, which has the regularity of $m$, so for fixed $a$ the map and its inverse have bounded derivatives through order $2j+2$. The cutoff lets us extend the transformed amplitude $f(a,b)$ by zero to a fixed rectangle, which a linear rescaling reduces to the unit square. The density of the product $z=ab$ is
+\[
+P(z)=\int_z^1f(a,z/a)\frac{da}a=\sum_{i=0}^jz^i\bigl(\alpha_i\log(1/z)+\beta_i\bigr)+O\bigl(z^{j+1}(1+|\log z|)\bigr).
+\]
+To see this, let $T_a,T_b$ be the one-variable Taylor polynomials of degree $j$ at zero. The doubly subtracted remainder $(I-T_a)(I-T_b)f$ is $O(a^{j+1}b^{j+1})$ by the integral form of the remainder and contributes $O(z^{j+1}|\log z|)$. Each mixed term has the form $a^ig(b)$ or its transpose with $g(b)=O(b^{j+1})$, and transforms to $z^i\int_z^1g(b)b^{-i-1}db$, a constant times $z^i$ up to $O(z^{j+1})$. The polynomial $T_aT_bf$ gives ordinary powers for unequal degrees and $z^i\log(1/z)$ for matched degrees. Integrating $P(z)$ against $K^2k(c'Kz)$, where $c'$ is the fixed volume scale of the chart, the remainder contributes $O(K^{-j}\log K)$ for $K\ge2$, and the two vanishing moments and Lemma~\ref{lem:mean} identify the constant term as $\Q\phi(x)$ after the tip term is added. The bounds on $m$, $1/m$ and the stated derivatives make every estimate uniform. This proves (b).
+
+For (c), take $j=2$: the bias of $B_{K'}$ is $(c_1\log K'+d_1)/K'+O(K'^{-2}\log K')$. The weights $(1,-4,4)$ at $K'=K/4,K/2,K$ sum to one, and $\sum_iw_i/r_i=4-8+4=0$ and $\sum_iw_i\log r_i/r_i=4\log\tfrac14-8\log\tfrac12=0$, so both first-order terms cancel. Combining finite-resolution observations in this way is Richardson extrapolation. \qed
+
+\subsection{Proof of Theorem~\ref{thm:cross}: correlations across scales}
+By Lemma~\ref{lem:coupling} and Lemma~\ref{lem:lipschitz}, each centred curved operator differs in $L^2$ from $\phi(x)$ times the centred constant-field operator on the flat comparison diamond by $O(K\sqrt p)$, for the fixed set of ratios; the comparison uses the same fine configuration for every $i$. It therefore suffices to treat flat constant fields. Conditional on $N=n$, let $f_i$ be the score at retention fraction $r_ip$ and $\bar f_{i,l}$ its mean at insertion $l$. Independence of the sequential ranks (Lemma~\ref{lem:ranks}) gives the exact conditional covariance of the two layer sums,
+\[
+\sum_{l\le n}\Bigl\{\frac1l\sum_{r<l}f_i(r)f_j(r)-\bar f_{i,l}\bar f_{j,l}\Bigr\}.
+\]
+With $A_{ij}(p)=\sum_{r\ge0}f_i(r)f_j(r)$, the exponential envelopes and the split at $\lceil1/p\rceil$ used for Lemma~\ref{lem:Wn} show that this equals $A_{ij}(p)\log(1+np)+O(1/p)$, uniformly for ratios in a compact subset of $(0,\infty)$ (also when $n<\lceil1/p\rceil$, since the scores are bounded). Poisson averaging and Cauchy--Schwarz for the conditional means replace $\log(1+np)$ by $\log T$ at cost $O(1/p)$. For $\xi\ge0$, $f_i(\lfloor\xi/p\rfloor)\to k(r_i\xi)$ with envelope $Ce^{-c\xi}$, so
+\[
+pA_{ij}(p)\to\int_0^\infty k(r_i\xi)k(r_j\xi)\,d\xi=\frac{6r_i^2r_j^2}{(r_i+r_j)^5},
+\]
+by multiplying the two quadratic polynomials and integrating each monomial. Multiplying by $(4K_ip_i)(4K_jp_j)=16r_i^2r_j^2K^2p^2$ gives $C_{ij}$. For joint convergence take any real linear combination: its conditional rank scores divided by $a_T$ are bounded by $C\sqrt{p/\log T}$, its conditional variance converges uniformly on $\tfrac12\rho V_0\le n\le2\rho V_0$ to the quadratic form, and the conditional means contribute $o(1)$; the bounded triangular-array central limit theorem and the Cram\'er--Wold device give the result, including degenerate combinations. Finally $C_{ij}=16r_i^2r_j^2\int k(r_i\xi)k(r_j\xi)d\xi$ is the Gram matrix of the functions $4r_i^2k(r_i\xi)$ on $(0,\infty)$. These are linearly independent for distinct $r_i$: in a vanishing combination the term with the smallest $r_i$ decays slowest and its leading quadratic coefficient forces its multiplier to vanish, and induction finishes. So $C$ is positive definite. \qed
+
+\emph{Remark~\ref{rem:design}.} The value $w^{\mathsf T}Cw=156361541/5400000$ follows by exact rational arithmetic, and the multipliers for other geometric ratios by solving the three linear conditions $\sum w_i=1$, $\sum w_i/r_i=0$, $\sum w_i\log r_i/r_i=0$; both are computed in the supplementary script \texttt{check\_multiscale.py}, which also reports the coefficients $\sum w_i/r_i^2$ and $\sum w_i\log r_i/r_i^2$ of the surviving $K^{-2}$ bias terms ($4$ and $-11.09$ at $c=1/2$, $25$ and $-100.59$ at $c=1/5$).
+
+\section{Curvature from the order alone}
+\label{sec:minimax}
+This section proves Theorem~\ref{thm:minimax} and Propositions~\ref{prop:richardson} and~\ref{prop:unmarked}: a two-point lower bound that holds even with coordinates, an estimator that attains the rate from order comparisons alone, the near-optimality of extrapolated smeared operators, and the failure of identifiability for an unmarked target.
+
+\paragraph{Why the problem reduces to density estimation.}
+In two dimensions the scalar curvature at a point is unchanged by separate reparametrisations $u\mapsto G_1(u)$, $v\mapsto G_2(v)$ of the two null coordinates: the density is multiplied by $G_1'G_2'$, and both $m$ and $\partial_u\partial_v\log m$ acquire the same factor, so $R=2(\log m)_{uv}/m$ is invariant. In statistical language the sprinkled points form a Poisson sample from the planar density $m$, and $R(x)$ is a functional of $m$ and its derivatives up to second order at a corner. If the coordinates were observed, standard kernel methods would estimate it at the classical rate for second derivatives \cite{stone80}. The observer here sees only the order, which does not reveal the coordinates (several pairs of total orders can induce the same partial order) and does not say which coordinate is which. The new step below recovers enough coordinate information near the tip from order comparisons alone.
+
+\subsection{Lower bound, even with coordinates}
+Choose a smooth function $\chi$ with compact support in the closed positive quadrant that equals $uv$ near the origin. Compare $m_0\equiv1$ with $m_1(u,v)=1+\vartheta\varepsilon^s\chi(u/\varepsilon,v/\varepsilon)$, where $\varepsilon=\rho^{-1/(2s+2)}$ and $\vartheta>0$ is small and fixed. Both densities lie in $\mathcal M_s$ for small $\vartheta$, because $\mathcal M_s$ contains a $C^s$-neighbourhood of $m\equiv1$ and the rescaled bump has $C^s$ norm $O(\vartheta)$. Near the origin $m_1=1+\vartheta\varepsilon^{s-2}uv$, so the curvatures at the tip differ by $2\vartheta\varepsilon^{s-2}$. The relative entropy between the two Poisson processes with the coordinates of every point observed is $\rho\int(m_1\log(m_1/m_0)-m_1+m_0)\le C\rho\int(m_1-1)^2\le C\vartheta^2\rho\varepsilon^{2s+2}=C\vartheta^2$. The order is the same measurable function of the point set under both densities (the coordinatewise order), so passing to the order cannot increase this divergence. Choosing $\vartheta$ so that Pinsker's inequality keeps the total variation distance below $1/2$, the standard two-point argument shows that every estimator has worst-case squared risk at least a constant times $\varepsilon^{2s-4}=\rho^{-(s-2)/(s+1)}$, and worst-case absolute risk at least a constant times $\varepsilon^{s-2}$. The construction needs no prior distribution over geometries.
+
+\subsection{An order-only estimator}
+\paragraph{Sample splitting.}
+Give each sprinkled point independently one of four equally likely colours. This forms four independent Poisson processes of known density $n_0=\rho/4$: the first supplies candidate anchors, the second validates them, the third calibrates coordinates and the fourth estimates the density. Only the tip is marked; both anchors are chosen from the sprinkled points.
+
+\paragraph{Two anchors and three regions.}
+For a point $a$ write $P_a$ for the open interval between the tip and $a$. Take two incomparable first-sample points $a,b$; after naming the axes suitably (a convention used only in the proof), $a_1<b_1$ and $a_2>b_2$. Define
+\[
+\Omega_0=P_a\cap P_b,\qquad\Omega_1=P_a\setminus P_b,\qquad\Omega_2=P_b\setminus P_a .
+\]
+These sets are defined by order relations. In coordinates, up to null boundaries, $\Omega_0=(0,a_1)\times(0,b_2)$, $\Omega_1=(0,a_1)\times(b_2,a_2)$ and $\Omega_2=(a_1,b_1)\times(0,b_2)$. For $y\in\Omega_0$ and $z\in\Omega_1$ we have $z_2>b_2>y_2$, so $y$ and $z$ are causally related (with $z$ in the past of $y$) exactly when $y_1<z_1$: the comparison depends only on the first coordinate. For $z\in\Omega_2$, $z_1>a_1>y_1$, and the comparison depends only on the second coordinate. Comparing $y$ with the calibration points in $\Omega_1$ and $\Omega_2$ therefore gives its empirical marginal ranks on the two axes (Figure~\ref{fig:anchors}). The unknown naming of the axes does not affect the scalar curvature.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.45\linewidth]{anchor-strips.pdf}
+\caption{Two incomparable anchors separate the coordinate comparisons. For points in the corner region $\Omega_0$ (labelled $D$ in the figure), comparisons with reference points in $\Omega_1$ ($L$) measure their $u$-ranks, and comparisons with reference points in $\Omega_2$ ($J$) measure their $v$-ranks. All three regions are recognisable from the order alone.}
+\label{fig:anchors}
+\end{figure}
+
+\paragraph{Selecting anchors.}
+Fix a small $\tau>0$ depending on the class. Select any candidate pair whose three validation counts all exceed $n_0\tau$ (for instance the pair maximising the smallest of the three counts), breaking ties with independent auxiliary marks; if no pair qualifies, output zero. With probability $1-O(e^{-c'n_0})$ the selected pair has volume at least $\tau/2$ in each of the three regions. Indeed, conditional on the candidates, a pair with a region of volume below $\tau/2$ passes with probability $O(e^{-c'n_0})$ by a Poisson tail bound, and there are $O(n_0^2)$ candidate pairs in expectation. Conversely, fixed small boxes about $(1/3,2/3)$ and $(2/3,1/3)$ each contain a candidate except on an event of probability $O(e^{-c'n_0})$, and every pair drawn from these boxes has all three volumes above $2\tau$ by the lower density bound, so some pair passes with exponentially high probability. (The boxes are used only in this existence argument; the rule uses validation counts alone.) On the resulting good event the widths $a_1$, $b_2$, $b_1-a_1$ and $a_2-b_2$ are bounded below by constants, by the upper density bound.
+
+\paragraph{Calibrated coordinates.}
+Conditional on the anchors and the validation sample, let $G_1$ be the distribution function of the first coordinate of a point drawn from $\Omega_1$ with density proportional to $m$, and $G_2$ that of the second coordinate of a point drawn from $\Omega_2$; for instance $G_1'(u)=\int_{b_2}^{a_2}m(u,v)\,dv/\int_{\Omega_1}m$. Both derivatives are bounded above and below and have uniformly bounded $C^s$ (or H\"older) norms. The oracle coordinates $(U,V)=(G_1(u),G_2(v))$ map $\Omega_0$ onto the unit square, and in them the volume density is $g=m/(G_1'G_2')$ evaluated at the inverse maps, again in a uniformly bounded positive $C^s$ class, with $R(x)=2(g\,g_{UV}-g_Ug_V)/g^3$ at the corner. The empirical coordinates $(\widehat U,\widehat V)$ of a point are the fractions of calibration points in $\Omega_1$ and $\Omega_2$ that fail the respective comparison tests. Each strip contains at least $n_0\tau/4$ calibration points except on an exponentially rare event (output zero then). Conditional on the two counts the calibration points are independent with the corresponding one-dimensional marginal laws, so the Dvoretzky--Kiefer--Wolfowitz inequality with Massart's constant \cite{massart,reeve} and its integrated tail give, for the larger $e$ of the two uniform distribution-function errors,
+\[
+\E e^2\le C/n_0,\qquad\mathbb P(e>\eta)\le Ce^{-c'n_0\eta^2}.
+\]
+
+\paragraph{Derivative estimates.}
+For multi-indices $\alpha\in\{(0,0),(1,0),(0,1),(1,1)\}$ with $|\alpha|=k$, choose a Lipschitz function $\kappa_\alpha$ supported in $(0,1)^2$ with moments
+\[
+\int\kappa_\alpha(t)t^\nu\,dt=\begin{cases}\alpha!&\nu=\alpha,\\0&\nu\ne\alpha,\end{cases}\qquad|\nu|\le\lceil s\rceil-1;
+\]
+such functions are a polynomial times a positive interior bump, with coefficients found by inverting the finite Gram matrix of monomials. For the bandwidth $\eta=n_0^{-1/(2s+2)}$, estimate $\partial^\alpha g(0,0)$ by
+\[
+\widehat g_\alpha=\frac1{n_0\eta^{2+k}}\sum_{y\in\Omega_0\text{ in the fourth sample}}\kappa_\alpha\bigl(\widehat U_y/\eta,\widehat V_y/\eta\bigr).
+\]
+In oracle coordinates the bias is $O(\eta^{s-k})$ by the moment conditions and Taylor expansion through degree $\lceil s\rceil-1$ (for non-integer $s$ the H\"older remainder after degree $\lfloor s\rfloor$ is $O(\eta^s)$); the coordinate maps preserve this regularity by the chain rule and the derivative bounds. The variance is $O(1/(n_0\eta^{2+2k}))$ by Poisson integration. For the replacement of oracle by empirical coordinates: on $\{e\le\eta\}$ only fourth-sample points in the oracle square $[0,2\eta]^2$ can change the sum; if $N_\eta$ is their number, the change is at most $Ce\,N_\eta/(n_0\eta^{3+k})$ by the Lipschitz bound. The fourth sample is independent of the calibration sample and $\E N_\eta^2\le C(n_0\eta^2)^2$ since $n_0\eta^2\ge1$, so the squared replacement error on this event is $O(1/(n_0\eta^{2+2k}))$ as well.
+
+\paragraph{Clipping and the risk.}
+Clip each derivative estimate to a fixed interval containing every possible true value, using the lower bound on $g$. Exponentially rare failures, including $\{e>\eta\}$, then contribute negligible risk, and on the clipped box the curvature formula is Lipschitz in the four estimates. The risk is therefore at most
+\[
+C\Bigl(\eta^{2(s-2)}+\frac1{n_0\eta^6}\Bigr)=O\bigl(\rho^{-(s-2)/(s+1)}\bigr).
+\]
+The colouring and tie-breaking marks make this a randomised function of the order; its conditional expectation over the marks given the order has no larger squared risk by Jensen's inequality, so the bound holds for deterministic functions of the order too. The estimator uses the class constants ($s$, $c_\pm$, $\Gamma$ and $\tau$) for the bandwidth and the clipping box; we do not address adaptation to unknown smoothness.
+
+\paragraph{Fractional smoothness and absolute loss.}
+For non-integer $s=r+\alpha$ with $r=\lfloor s\rfloor$ use moments through degree $r$ and the Taylor polynomial with remainder $O(\eta^{r+\alpha})$; the calibrated density inherits the H\"older bound and the scaled lower-bound perturbation has bounded $C^{r,\alpha}$ norm, so the squared-risk rate is unchanged. The same argument covers $C^{2,1}$. For $s=2+\alpha$, $0<\alpha\le1$, the squared-risk rate is $\rho^{-\alpha/(3+\alpha)}$, and by Jensen's inequality and the two-point bound the absolute-risk rate is $\rho^{-\alpha/(6+2\alpha)}$. Together with the lower bound this proves Theorem~\ref{thm:minimax}. \qed
+
+\paragraph{Relation to paired ranks.}
+Tian's abstract \cite{tian} states the expected absolute error $N^{-\alpha/(6+2\alpha)}$ for curvature at a fixed marginal-volume coordinate from paired ranks in two labelled null directions, for $C^{2,\alpha}$ densities, and notes that recovery from the partial order alone is not assumed there. The exponent above is the same. Theorem~\ref{thm:minimax} shows that at a marked tip the unlabelled partial order loses nothing in rate; Proposition~\ref{prop:unmarked} shows that at an unmarked target an exchange of the axes, which the order cannot detect, already prevents consistent estimation. Tian's abstract also describes a sample-splitting calibration of the estimated coordinates and lower-bound alternatives that preserve the total volume and both marginal densities, as in the constructions above.
+
+\subsection{Proof of Proposition~\ref{prop:richardson}}
+Let $s=2j+2$ and $Q_K=-2B_K1$. By Theorem~\ref{thm:bias}(b) with $\phi\equiv1$ and the normalisation $-2$, uniformly on $\mathcal M_s$,
+\[
+\E_mQ_K=R_m(x)+\sum_{l=1}^{j-1}K^{-l}\bigl(\tilde c_l(m)\log K+\tilde d_l(m)\bigr)+O(K^{-j}\log K).
+\]
+On the span of $K^{-l}\log K$ and $K^{-l}$ the shift $S$ acts as $2^l$ times a Jordan block, so $(S-2^l)^2$ annihilates both terms; $P$ has double zeros at $2^l$, $l<j$, and $P(1)=1$ (the empty product is one). Hence $P(S)Q_K$ has bias $O(K^{-j}\log K)$. Its variance is $O(K^3\log K/\rho)$ by Cauchy--Schwarz over the finitely many scales, because the explicit bounds of Lemmas~\ref{lem:Wn} and~\ref{lem:coupling} give $\Var Q_K\le CK^3\log(2+K)/\rho$ for all $K\le\rho$, with $C$ depending only on the class constants. Taking $K\propto(\rho\log\rho)^{1/(2j+3)}$ and adding squared bias and variance gives the bound. \qed
+
+\subsection{Proof of Proposition~\ref{prop:unmarked}}
+Take $m_1=1+\epsilon f(u)g(v)$, where $f$ and $g$ are smooth, have zero integral and are supported in small disjoint neighbourhoods of $r$ and $t$ respectively, with $f(r)=g(t)=0$ and $f'(r)g'(t)\ne0$ (odd bumps centred at $r$ and $t$ will do), and $\epsilon$ small. The total volume and both marginal densities of $m_1$ equal one, so the labelled quantiles $(r,t)$ are the coordinates $(r,t)$. Let $m_2(u,v)=m_1(v,u)$. Exchanging the axes maps the sprinkling for $m_1$ to a sprinkling for $m_2$ and preserves the coordinatewise order, so the two unlabelled orders have exactly the same law at every density, including their cardinality. Yet $R_1(r,t)=2\epsilon f'(r)g'(t)$, whereas $m_2\equiv1$ near $(r,t)$ because the supports are disjoint, so $R_2(r,t)=0$. Every estimator has the same law under both models, so its worst-case squared risk is at least a quarter of the squared separation. The construction needs $r\ne t$: the point $(r,r)$ is fixed by the exchange of axes. The marked tip is the corner $(0,0)$, which is also fixed by the exchange, and there the estimator needs neither axis name. \qed
+
+\section{Exact and numerical checks}
+\label{sec:checks}
+This section lists the computations that check the analytic results; each is reproduced by a supplementary script whose archived output is part of the release.
+
+\paragraph{Exact finite law.} (Script \texttt{check.py}.)
+The fixed-cardinality law of Lemma~\ref{lem:ranks} is computed in two ways: by enumerating every permutation of up to seven points at $p=1,1/2,1/5$, and by summing the insertion-rank variances. The two agree exactly; with seven points at $p=1$ both give $\E S_1=1/2$ and $\Var S_1=1233/140$, and $W_n=6H_n-27/4$ holds. At $p=1/2$ the increment of $\Var(B1/K)$ between $1000$ and $2000$ points, divided by $\log2$, is $6.31871$ against the limiting $96p/(2-p)^5=6.32099$. A Poisson mixture of the exact fixed-cardinality means reproduces $2(T-1)e^{-T}$, including its change of sign at $T=1$.
+
+\paragraph{Projections and bias.} (Scripts \texttt{check.py} and \texttt{check\_bias.py}.)
+Deterministic quadrature of the first Poisson projection gives, for $m=1+uv$ and $\phi=1$, a slope of $0.186745$ against $\log K$ between $K=10^2$ and $10^4$ and $0.187492$ between $10^4$ and $10^8$, against the limit $3/16$; for $m=1$ the field $\phi=u$ gives $0.093750$ at $K=10^4$ against $3/32$, and for $\phi=uv$ the slope is $0.343750$ against $11/32$. These check the leading projections; the bounds on the remaining projections in the proofs justify using them for the full distribution. The finite-density mean for a varying curvature and a varying field approaches the continuum value $-2.8$, and its logarithmic slope moves towards the predicted coefficient $-2.8667$ (from $-2.745$ at $K=256$ to $-2.863$ at $K=16384$), which checks the gradient terms of Theorem~\ref{thm:bias}(a).
+
+\paragraph{Sorkin's benchmark.} (Script \texttt{check\_sorkin.py}.)
+Sorkin reported a simulated standard deviation of $1.32$ for the constant field in a flat diamond of volume $2$ with $N=512$ points and $p=1/64$, hence $K=4$ \cite[p.~12]{sorkin}. The exact fixed-$N$ law gives $1.33207$, a difference of about $0.9$ per cent; the number of replicates is not reported, so the sampling uncertainty of the simulated value cannot be assessed. This comparison uses the exact finite law, not the asymptotic formula: at this size ($T=8$) the leading term of Theorem~\ref{thm:main} is not accurate (see below). Sorkin reports values from $0.53$ to $1.32$ for six fields; only the constant field has an exact finite law, so only it is compared. At fixed $K=4$ the exact standard deviation falls from $1.332$ to $0.932$, $0.655$, $0.462$ and $0.326$ as $N$ doubles from $512$ to $8192$, a factor close to $2^{-1/2}$ each time, as Corollary~\ref{cor:regimes}(b) predicts.
+
+\paragraph{Second-order term and normal approximation.} (Scripts \texttt{check\_second\_order.py} and \texttt{check\_berry\_esseen.py}.)
+The constant $\beta=\gamma+\log2-13/12=0.18702951$ of Proposition~\ref{prop:second} is confirmed to 30 digits. Against the exact Poisson-mixture variance \eqref{eq:exactvar}, the ratio of the exact variance to the leading term $3K^2p\log T$ is $1.137$ at $(p,T)=(1/64,8)$, $1.068$ at $(1/100,100)$, $1.043$ at $(10^{-3},100)$ and $1.027$ at $(10^{-4},1000)$; with the second-order term the ratios are $1.043$, $1.026$, $1.0026$ and $1.0003$. At a fixed $T$, the limit $c(T)$ of Corollary~\ref{cor:regimes}(b) agrees with the exact variance at $p=10^{-4}$ to within $0.05$ per cent for $T=1,2,8,20$; $c(8)=6.7996$ against $3(\log8+\beta)=6.7994$, while $c(1)=1.5536$ against $0.5611$, so the second-order formula is accurate from about $T=8$ once $p$ is small. At $p=1$ the exact law of the integer-valued $S_1$, computed by convolution, has Kolmogorov distance to the normal law equal to about $0.26$ divided by its standard deviation for $n=100$, $1000$ and $3000$ points and for Poisson $N$ with mean $100$ and $1000$, consistent with the lower bound of Proposition~\ref{prop:be}.
+
+\paragraph{Cost of bias correction.} (Script \texttt{check\_multiscale.py}.)
+The script verifies $w^{\mathsf T}Cw=156361541/5400000$ in exact arithmetic and tabulates the multipliers of Remark~\ref{rem:design}.
+
+\paragraph{The order-only estimator.} (Scripts \texttt{order\_curvature.py}, \texttt{check\_anchor\_ranks.py} and \texttt{check\_order\_risk.py}.)
+A reference implementation of the estimator of Section~\ref{sec:minimax} for integer smoothness $s=3,4,5$ tests the extraction of the two strip ranks against their hidden coordinate values: $120$ rank pairs across all six-point orders, then $5{,}328$ integer ranks on seeded samples from a nonseparable density, for both anchor orientations. Relabelling all $800$ events of a fixture leaves the estimate unchanged when its random marks are transported with the events (that fixture uses a bandwidth of $0.9$ and the validation threshold $\tau$ equal to one hundredth of the lower density bound). These checks test the comparison rule and its implementation. They do not test accuracy. With its theoretical bandwidth on flat sprinklings (true curvature zero) and class constants $(c_-,c_+,\Gamma)=(0.5,2,5)$, the estimator returns its clipping bound $\pm440$ in a third of $24$ runs at $\rho=800$ (root-mean-square error $254$) and in $7$ of $12$ runs at $\rho=3200$ (median absolute output $440$). At these densities the output is set mainly by the clipping bound rather than by the data: Theorem~\ref{thm:minimax} is an asymptotic statement, and its estimator is a device for identifying the rate, not a practical method at simulation sizes.
+
+\section{Discussion and open problems}
+\label{sec:discussion}
+This section summarises what the results do and do not show and lists the natural next questions.
+
+\paragraph{What the results show.}
+At a fixed event of a fixed two-dimensional diamond, the smeared causal-set wave operator has an explicit leading variance, a Gaussian limit with a rate, an explicit second-order variance term and an explicit logarithmic bias; together these determine when it is consistent and how its scale should be chosen. The operator applied to the constant field, the curvature estimator, is the noisiest case: subtracting it on the same causal set removes the logarithm from the estimate of $\Box\phi$. The noise of the standard curvature estimator is not intrinsic to the order. With the tip marked and the density known, the order of the diamond determines $R(x)$ at the optimal rate that full coordinates would give, and extrapolated smeared operators come within logarithms of it.
+
+\paragraph{Scope.}
+The diamond and the field are fixed as the density grows. The operator usually considered in causal-set theory sums over the whole past of an element; without an infrared cutoff Corollary~\ref{cor:regimes}(c) shows that the pointwise variance is unbounded in two dimensions, and Boguñá and Krioukov show that even the mean can depend on how the infrared limit is taken \cite{bk}. The results are two-dimensional: the exact permutation law of Lemma~\ref{lem:ranks}, the two one-dimensional null boundaries and the anchor construction all use two dimensions, whereas the thinning contraction (Lemma~\ref{lem:thinning}), the Mecke and Poincar\'e bounds and the first-chaos computations do not. Sorkin's crude four-dimensional estimate \cite[p.~19]{sorkin} involves the size of the region as a power, where our two-dimensional variance has only its logarithm. The integrated causal-set action couples pairs of nearby events, so pointwise results, even for finitely many distinct events (Proposition~\ref{prop:tips}), do not determine its fluctuations \cite{moradi}. All randomness here is sampling noise of a sprinkling on a fixed background; nothing is claimed about quantum fluctuations of the metric. Two-dimensional orders are also the setting of the order models of causal-set quantum gravity \cite{bhs,surya2012,gos}. A flat-diamond sprinkling with $N$ points induces the order of a uniformly random permutation, the labelled random two-dimensional order of Brightwell, Henson and Surya \cite{bhs}; the infinite-temperature measure of those models is uniform on unlabelled two-dimensional orders, which differs from it at finite $N$. Lemma~\ref{lem:ranks} gives the exact law of the operator relative to a top element adjoined to a labelled random two-dimensional order. Fluctuations of interval abundances, which are used to test manifold-likeness \cite{gs}, can be studied with the same layer-vector law.
+
+\paragraph{Open problems.}
+(1) The leading variance of the smeared four-dimensional operator in a fixed diamond, where only the first-chaos and thinning tools survive. (2) The pointwise variance of the whole-past operator with an explicit infrared cutoff, and the variance of the integrated action, for which normal-approximation methods for Poisson functionals with pair structure are natural tools. (3) The law for fields vanishing on both null rays at fixed $p$, where higher chaoses contribute. (4) A version of Theorem~\ref{thm:minimax} with anchors at distance comparable to the bandwidth, which would make the optimal estimator local, and an estimator that adapts to unknown smoothness. (5) A lower bound on the variance of every single-scale smearing of interval counts, which would turn Corollary~\ref{cor:consistency} into a statement about a whole family of operators.
+
+\section*{Data and code availability}\begingroup\sloppy
+The supplementary scripts, their archived outputs and the interpreter versions are released with this paper: \texttt{check.py}, \texttt{check\_bias.py}, \texttt{check\_sorkin.py}, \texttt{check\_second\_order.py}, \texttt{check\_berry\_esseen.py}, \texttt{check\_multiscale.py}, \texttt{order\_curvature.py}, \texttt{check\_anchor\_ranks.py}, \texttt{check\_order\_risk.py}, and the figure scripts \texttt{make\_figure.py} and \texttt{make\_strips.py}. Every script fails with a nonzero exit status if a check fails, also under \texttt{python -O}.\par\endgroup
+
+\section*{AI-use statement}
+The mathematics, text and code of this paper were developed with AI assistance. The paper has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+\bibitem{sorkin} Sorkin, R. D. (2009). Does locality fail at intermediate length scales? In \emph{Approaches to Quantum Gravity} (pp.~26--43). Cambridge University Press. \url{https://doi.org/10.1017/CBO9780511575549.004}. Page numbers cited in the text refer to the arXiv version, \url{https://arxiv.org/abs/gr-qc/0703099}.
+\bibitem{bd} Benincasa, D. M. T., \& Dowker, F. (2010). Scalar curvature of a causal set. \emph{Physical Review Letters, 104}, 181301. \url{https://doi.org/10.1103/PhysRevLett.104.181301}
+\bibitem{dg} Dowker, F., \& Glaser, L. (2013). Causal set d'Alembertians for various dimensions. \emph{Classical and Quantum Gravity, 30}, 195016. \url{https://doi.org/10.1088/0264-9381/30/19/195016}
+\bibitem{ass} Aslanbeigi, S., Saravani, M., \& Sorkin, R. D. (2014). Generalized causal set d'Alembertians. \emph{Journal of High Energy Physics, 2014}(6), 24. \url{https://doi.org/10.1007/JHEP06(2014)024}
+\bibitem{johnston} Johnston, S. (2015). Correction terms for propagators and d'Alembertians due to spacetime discreteness. \emph{Classical and Quantum Gravity, 32}, 195020. \url{https://doi.org/10.1088/0264-9381/32/19/195020}
+\bibitem{bbl} Belenchia, A., Benincasa, D. M. T., \& Liberati, S. (2015). Nonlocal scalar quantum field theory from causal sets. \emph{Journal of High Energy Physics, 2015}(3), 36. \url{https://doi.org/10.1007/JHEP03(2015)036}
+\bibitem{bbd} Belenchia, A., Benincasa, D. M. T., \& Dowker, F. (2016). The continuum limit of a 4-dimensional causal set scalar d'Alembertian. \emph{Classical and Quantum Gravity, 33}, 245018. \url{https://doi.org/10.1088/0264-9381/33/24/245018}
+\bibitem{zwane} Zwane, N. (2017). \emph{Cosmological tests of causal set phenomenology} [Doctoral dissertation, University of Waterloo]. \url{https://uwspace.uwaterloo.ca/items/fb57adaf-2d43-4f57-822d-5e62380661d7}
+\bibitem{moradi} Moradi, H., Yazdi, Y. K., \& Zilh\~ao, M. (2025). Fluctuations and correlations in causal set theory. \emph{Classical and Quantum Gravity, 42}, 045017. \url{https://doi.org/10.1088/1361-6382/adacd4}
+\bibitem{debrito} de Brito, G. P., Eichhorn, A., \& Pfeiffer, C. (2023). Higher-order curvature operators in causal set quantum gravity. \emph{The European Physical Journal Plus, 138}, 592. \url{https://doi.org/10.1140/epjp/s13360-023-04202-y}
+\bibitem{bk} Bogu\~n\'a, M., \& Krioukov, D. (2026). Local d'Alembertian for causal sets. \emph{Physical Review D, 113}, 024046. \url{https://doi.org/10.1103/np89-qzjp}
+\bibitem{rss} Roy, M., Sinha, D., \& Surya, S. (2013). Discrete geometry of a small causal diamond. \emph{Physical Review D, 87}, 044046. \url{https://doi.org/10.1103/PhysRevD.87.044046}
+\bibitem{gs} Glaser, L., \& Surya, S. (2013). Towards a definition of locality in a manifoldlike causal set. \emph{Physical Review D, 88}, 124026. \url{https://doi.org/10.1103/PhysRevD.88.124026}
+\bibitem{shuman} Shuman, S. (2024). Partial derivatives on causal sets [Preprint]. \url{https://arxiv.org/abs/2405.10574}
+\bibitem{madsen} Madsen, N. (2026). Reconstruction of the Riemann tensor from causal order and element counts [Preprint]. \url{https://arxiv.org/abs/2610.36695}
+\bibitem{tian} Tian, C. (2026). Recovering Lorentzian curvature from finite volumes and paired ranks [Preprint]. SSRN. \url{https://doi.org/10.2139/ssrn.7472426}
+\bibitem{bhs} Brightwell, G., Henson, J., \& Surya, S. (2008). A 2D model of causal set quantum gravity: the emergence of the continuum. \emph{Classical and Quantum Gravity, 25}, 105025. \url{https://doi.org/10.1088/0264-9381/25/10/105025}
+\bibitem{surya2012} Surya, S. (2012). Evidence for the continuum in 2D causal set quantum gravity. \emph{Classical and Quantum Gravity, 29}, 132001. \url{https://doi.org/10.1088/0264-9381/29/13/132001}
+\bibitem{gos} Glaser, L., O'Connor, D., \& Surya, S. (2018). Finite size scaling in 2d causal set quantum gravity. \emph{Classical and Quantum Gravity, 35}, 045006. \url{https://doi.org/10.1088/1361-6382/aa9540}
+\bibitem{gnedin} Gnedin, A. (2008). Corners and records of the Poisson process in quadrant. \emph{Electronic Communications in Probability, 13}, 187--193. \url{https://doi.org/10.1214/ECP.v13-1351}
+\bibitem{bhlt} Bai, Z.-D., Hwang, H.-K., Liang, W.-Q., \& Tsai, T.-H. (2001). Limit theorems for the number of maxima in random samples from planar regions. \emph{Electronic Journal of Probability, 6}, 1--41. \url{https://doi.org/10.1214/EJP.v6-76}
+\bibitem{lp} Last, G., \& Penrose, M. D. (2011). Poisson process Fock space representation, chaos expansion and covariance inequalities. \emph{Probability Theory and Related Fields, 150}, 663--690. \url{https://doi.org/10.1007/s00440-010-0288-5}
+\bibitem{stone80} Stone, C. J. (1980). Optimal rates of convergence for nonparametric estimators. \emph{The Annals of Statistics, 8}, 1348--1360. \url{https://doi.org/10.1214/aos/1176345206}
+\bibitem{massart} Massart, P. (1990). The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality. \emph{The Annals of Probability, 18}, 1269--1283. \url{https://doi.org/10.1214/aop/1176990746}
+\bibitem{reeve} Reeve, H. W. J. (2024). A short proof of the Dvoretzky--Kiefer--Wolfowitz--Massart inequality [Preprint]. \url{https://arxiv.org/abs/2403.16651}
+\end{thebibliography}
+\end{document}
